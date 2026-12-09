@@ -1,51 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu | Romdul Restaurant</title>
-</head>
-<body>
-    <header class="header">
-        <!-- check link-->
-        <a href ="../index.html" class = "logo">Romdul Restaurant</a>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Menu | Romdul Restaurant</title>
+        <link rel="stylesheet" href="../../shared/css/reset.css">
+        <link rel="stylesheet" href="../../shared/css/variables.css">
+        <link rel="stylesheet" href="../css/guest.css">
+        <link rel="stylesheet" href="../css/pages/menu.css">
+    </head>
+    <body>
+        <script type="module" src="../js/menu.js"></script>
+        <header class="header">
+            <!-- check link-->
+            <a href="../index.html" class="logo">Romdul Restaurant</a>
 
-        <nav class="navigation">
-            <a href="../index.html">Home</a>
-            <a href="menu.html">Menu</a>
-            <a href="cart.html">Cart</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </header>
+            <nav class="navigation">
+                <a href="../index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="cart.html">Cart</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </header>
 
-    <main>
-        <section class ="menu-intro">
-            <h1>Our Menu</h1>
-            <p>Discover the authentic taste of Cambodian cuisine.</p>
-        </section>
+        <main>
+            <section class="menu-intro">
+                <h1>Our Menu</h1>
+                <p>Discover the authentic taste of Cambodian cuisine.</p>
+            </section>
         
-        <section class="menu-section">
-            <div class="menu-categories">
-                <button data-category="all">All</button>
-                <button data-category="main">Main Dishe</button>
-                <button data-category="Soup">Soup</button>
-                <button data-category="dessert">Dessert</button>
-                <button data-category="drink">Drink</button>
-            </div>
+            <section class="menu-section">
+                <div class="menu-categories">
+                    <button data-category="all">All</button>
+                    <button data-category="main">Main Dishe</button>
+                    <button data-category="Soup">Soup</button>
+                    <button data-category="dessert">Dessert</button>
+                    <button data-category="drink">Drink</button>
+                </div>
 
-            <div class ="menu-carousel">
+                <div class="menu-carousel">
                     <button class="carousel-prev-btn" aria-label="Previous Product">❮</button>
 
-                    <div class="product-container" id ="productContainer"></div>
+                    <div class="product-container" id="productContainer"></div>
 
                     <button class="carousel-next-btn" aria-label="Next Product">❯</button>
                 </div>
-        </section>
-    </main>
+            </section>
+        </main>
 
-    <footer>
-        <p>&copy; 1995 Romdul Restaurant, All rights reserved.</p>
-    </footer>
-</body>
+        <footer>
+            <p>&copy; 1995 Romdul Restaurant, All rights reserved.</p>
+        </footer>
+    </body>
 </html>
