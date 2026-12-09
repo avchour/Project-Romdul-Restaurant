@@ -2,7 +2,7 @@ export const products = [
     {
         id: 1,
         nameKm: "បាយសាច់ជ្រូក",
-        nameEn: "Pork RIce",
+        nameEn: "Pork Rice",
         category: "main",
         price: 3.50,
         description: "Grilled pork served with rice and fresh vegetables.",
