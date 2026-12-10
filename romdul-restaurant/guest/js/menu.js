@@ -94,3 +94,5 @@ nextButton.addEventListener("click", () => {
 });
 
 window.addEventListener("resize", updateCarousel);
+
+displayProducts();
