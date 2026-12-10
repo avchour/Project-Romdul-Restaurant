@@ -2,8 +2,8 @@ import { products } from "../../data/products.js";
 const productContainer = document.getElementById("productContainer");
 
 const categoryButtons = document.querySelectorAll("[data-category]");
-const prevButton = document.querySelector(".prev-btn");
-const nextButton = document.querySelector(".next-btn");
+const prevButton = document.querySelector(".carousel-prev-btn");
+const nextButton = document.querySelector(".carousel-next-btn");
 
 let filteredProducts = [...products];
 let currentIndex = 0;
@@ -32,11 +32,38 @@ function displayProducts() {
 function updateCarousel() {
     const cards = productContainer.querySelectorAll(".product-card");
 
-    cards.forEach((card, index) => {
-        card.style.display =
-            Math.abs(index - currentIndex) <= 1 ? "block" : "none";
-        
-        card.classList.toggle("active", index === currentIndex);
+    const isDesktop = window.matchMedia("(min-width: 1200px)").matches;
+
+    const visibleCount = isDesktop && filteredProducts.length >= 3 ? 3 : 1;
+    cards.forEach(card => {
+        card.style.display = "none";
+        card.style.order = "";
+        card.classList.remove("active");
+    });
+
+    if (visibleCount === 1) {
+        cards[currentIndex].style.display = "block";
+        cards[currentIndex].classList.add("active");
+        return;
+    }
+    
+    const total = filteredProducts.length;
+
+    const positions = [
+        (currentIndex - 1 + total) % total,
+        currentIndex,
+        (currentIndex + 1) % total
+    ];
+
+    positions.forEach((productIndex, position) => {
+        const card = cards[productIndex];
+
+        card.style.display = "block";
+        card.style.order = position;
+
+        if (position === 1) {
+            card.classList.add("active");
+        }
     });
 }
 
@@ -57,17 +84,13 @@ categoryButtons.forEach(button => {
 });
 
 prevButton.addEventListener("click", () => {
-    if (currentIndex > 0) {
-        currentIndex--;
+    currentIndex = (currentIndex - 1 + filteredProducts.length) % filteredProducts.length;
         updateCarousel();
-    }
 });
 
 nextButton.addEventListener("click", () => {
-    if (currentIndex < filteredProducts.length - 1) {
-        currentIndex++;
+   currentIndex = (currentIndex + 1 ) % filteredProducts.length;
         updateCarousel();
-    }
 });
 
-displayProducts();
+window.addEventListener("resize", updateCarousel);

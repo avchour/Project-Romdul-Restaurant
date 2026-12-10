@@ -39,7 +39,7 @@ export const products = [
         nameKm: "តែក្រូចឆ្មា",
         nameEn: "Ice Lemon Tea",
         category: "drink",
-        price: "0.75",
+        price: 0.75,
         description: "Refreshing Tea"
     },
     {
