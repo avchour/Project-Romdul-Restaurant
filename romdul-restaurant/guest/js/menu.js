@@ -56,4 +56,18 @@ categoryButtons.forEach(button => {
     });
 });
 
+prevButton.addEventListener("click", () => {
+    if (currentIndex > 0) {
+        currentIndex--;
+        updateCarousel();
+    }
+});
 
+nextButton.addEventListener("click", () => {
+    if (currentIndex < filteredProducts.length - 1) {
+        currentIndex++;
+        updateCarousel();
+    }
+});
+
+displayProducts();
