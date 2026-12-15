@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | Romdul Restaurant</title>
+
+    <link rel="stylesheet" href="../shared/css/reset.css">
+    <link rel="stylesheet" href="../shared/css/variables.css">
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <main class="login-container">
+        <div class="login-card">
+
+            <div class="restaurant-logo">
+                <span>🌿</span>
+            </div>
+
+            <h1>Romdul Restaurant</h1>
+
+            <p class="login-subtitle">Administrator Login</p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <p id="errorMessage" class="error-message"></p>
+
+                <button type="submit" class="login-button">
+                    Sign In
+                </button>
+
+            </form>
+
+            <p class="login-note">
+                Authorized administrator access only.
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="login-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>Romdul Restaurant</h2>
+                <p>Preserving Cambodian Flavors,<br>
+                Creating Memorable Experiences.</p>
+            </div>
+            <div class="footer-info">
+                <h3>Administrator Portal</h3>
+                <p>Manage your restaurant operations<br>
+                from one convenient place.</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Romdul Restaurant. All rights reserved.</p>
+        </div>
+
+    </footer>
+
+    <script src="js/auth.js" defer></script>
+
+</body>
+</html>
