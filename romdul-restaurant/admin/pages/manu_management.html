@@ -1,58 +1,134 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manu-management</title>
+
+    <title>Romdul Restaurant Workspace</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="container">
+
+    <main class="container">
+
+      
         <header class="header">
             <div>
-        <div class="brand">ROMDUL RESTAURANT WORKSPACE</div>
-        <h1>Made for your menu.</h1>
-        <p class="subtitle">Fresh ideas, seasonal updates, and the dishes your guests love.</p>
-      </div>
-      <button class="btn-primary" type="button" onclick="alert('Open Add Dish modal')">
-        <span>+</span> Add a dish
-      </button>
-            
-            </header>
+                <p class="brand">
+                    ROMDUL RESTAURANT WORKSPACE
+                </p>
 
-    </div>
+                <h1>Made for your menu.</h1>
 
-    <section class="search-section">
-      <label class="search-label" for="dishSearch">Find a dish</label>
-      <div class="search-row">
-        <input
-          type="text"
-          id="dishSearch"
-          class="search-input"
-          placeholder="Search the menu..."
-          autocomplete="off"
-        />
-        <span class="dish-count" id="dishCount">24 dishes</span>
-      </div>
-    </section>
+                <p class="subtitle">
+                    Fresh ideas, seasonal updates, and the dishes your guests love.
+                </p>
+            </div>
 
-    <div class="table-wrapper">
-      <table id = "manuTable">
-        <thead>
-          <tr>
-            <th class="col-dish">DISH</th>
-            <th class="col-category">CATEGORY</th>
-            <th class="col-price">PRICE</th>
-            <th class="col-availability">AVAILABILITY</th>
-            <th class="col-actions">ACTIONS</th>
-            </tr>
+            <button class="btn-primary" id="addBtn">
+                + &nbsp; Add a dish
+            </button>
+        </header>
 
-            
-          </thead>
-        </table>
-      </div>
-    </div>
-      
+     
+        <section class="search-section">
 
-    <script src="script.js"></script>
+            <label for="searchInput">Find a dish</label>
+
+            <div class="search-row">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search the menu..."
+                >
+
+                <span id="dishCount">0 dishes</span>
+            </div>
+
+        </section>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>DISH</th>
+                        <th>CATEGORY</th>
+                        <th>PRICE</th>
+                        <th>AVAILABILITY</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="menuTable">
+                    <!-- JavaScript generates rows here -->
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <!-- Add and Edit Dialog -->
+    <dialog id="dishDialog">
+
+        <form id="dishForm">
+
+            <h2 id="dialogTitle">Add a dish</h2>
+
+            <div class="form-group">
+                <label for="dishName">Dish name</label>
+                <input type="text" id="dishName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="dishCategory">Category</label>
+
+                <select id="dishCategory" required>
+                    <option value="Starters">Starters</option>
+                    <option value="Main Courses">Main Courses</option>
+                    <option value="Desserts">Desserts</option>
+                    <option value="Drinks">Drinks</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="dishPrice">Price ($)</label>
+
+                <input
+                    type="number"
+                    id="dishPrice"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="dishStatus">Availability</label>
+
+                <select id="dishStatus">
+                    <option value="Available">Available</option>
+                    <option value="Unavailable">Unavailable</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+
+                <button type="button" id="cancelBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn-primary">
+                    Save dish
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
 </body>
 </html>
