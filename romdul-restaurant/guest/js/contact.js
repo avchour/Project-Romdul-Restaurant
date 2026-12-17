@@ -7,6 +7,12 @@ contactForm.addEventListener("submit", function (event) {
 
     const name = document.getElementById("customerName").value.trim();
     const email = document.getElementById("customerEmail").value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!emailPattern.test(email)) {
+    alert("Please enter a valid email address.");
+    return;
+}
     const subject = document.getElementById("subject").value;
     const message = document.getElementById("message").value.trim();
 
