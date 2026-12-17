@@ -24,61 +24,26 @@ function updateProductInfo() {
 function displayProducts() {
     if (!productContainer) return;
 
-    productContainer.innerHTML = filteredProducts.map(product => `
-        <div class="product-card">
-            <div class= "product-image-placeholder">
-                Image Coming soon
-            </div>
-        
-            <h3>${product.nameEn}</h3>
-            <p>${product.nameKm}</p>
-            <p>${product.description}</p>
-            <p>$${product.price.toFixed(2)}</p>
-        
-            <button>Add to Cart </button>
+productContainer.innerHTML = filteredProducts.map((product, index) => `
+    <div class="product-card" data-index="${index}">
+        <div class="product-image-placeholder">
+            Image Coming soon
         </div>
-    `).join("");
+    </div>
+`).join("");
+    
+    productContainer.querySelectorAll(".product-card").forEach(card => {
+    card.addEventListener("click", () => {
+        const clickedIndex = Number(card.dataset.index);
 
+        currentIndex = clickedIndex;
+        updateCarousel();
+    });
+});
+    
     updateCarousel();
 }
 
-function updateCarousel() {
-    const cards = productContainer.querySelectorAll(".product-card");
-
-    const isDesktop = window.matchMedia("(min-width: 800px)").matches;
-
-    const visibleCount = isDesktop && filteredProducts.length >= 3 ? 3 : 1;
-    cards.forEach(card => {
-        card.style.order = "";
-        card.classList.remove("active");
-    });
-
-    if (visibleCount === 1) {
-        cards[currentIndex].style.display = "block";
-        cards[currentIndex].classList.add("active");
-        return;
-    }
-    
-    const total = filteredProducts.length;
-
-    const positions = [
-        (currentIndex - 1 + total) % total,
-        currentIndex,
-        (currentIndex + 1) % total
-    ];
-
-    positions.forEach((productIndex, position) => {
-        const card = cards[productIndex];
-
-        card.style.display = "block";
-        card.style.order = position;
-
-        if (position === 1) {
-            card.classList.add("active");
-        }
-    });
-    updateProductInfo();
-}
 function updateCarousel() {
     const cards = productContainer.querySelectorAll(".product-card");
     const total = filteredProducts.length;
@@ -116,6 +81,7 @@ function updateCarousel() {
     }
     updateProductInfo();
 }
+
 categoryButtons.forEach(button => {
     button.addEventListener("click", () => {
         const category = button.dataset.category;
@@ -135,7 +101,7 @@ categoryButtons.forEach(button => {
 prevButton.addEventListener("click", () => {
     if (filteredProducts.length === 0) return;
 
-    currentIndex = (currentIndex - 1 + filteredProducts.length) %filteredProducts.length;
+    currentIndex =(currentIndex - 1 + filteredProducts.length) %filteredProducts.length;
 
     updateCarousel();
 });
