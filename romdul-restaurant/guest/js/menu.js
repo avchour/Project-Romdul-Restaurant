@@ -1,3 +1,4 @@
+import { saveData, getData } from "../../shared/js/storage.js";
 import { products } from "../../data/products.js";
 const productContainer = document.getElementById("productContainer");
 
@@ -117,3 +118,152 @@ nextButton.addEventListener("click", () => {
 window.addEventListener("resize", updateCarousel);
 
 displayProducts();
+
+// CART DRAWER ELEMENTS
+
+const basketButton = document.getElementById("basketButton");
+const cartDrawer = document.getElementById("cartDrawer");
+const cartOverlay = document.getElementById("cartOverlay");
+const closeCartBtn = document.getElementById("closeCartBtn");
+const addToCartBtn = document.getElementById("addToCartBtn");
+const cartCount = document.getElementById("cartCount");
+
+function updateCartCount() {
+    const cart = getData("cart");
+
+    const totalItems = cart.reduce((total, item) => {
+        return total + item.quantity;
+    }, 0);
+
+    cartCount.textContent = totalItems;
+}
+
+addToCartBtn.addEventListener("click", () => {
+    const product = filteredProducts[currentIndex];
+
+    if (!product) return;
+
+    const cart = getData("cart");
+
+    const existingItem = cart.find(item => item.id === product.id);
+
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.nameEn,
+            price: product.price,
+            quantity: 1
+        });
+    }
+
+    saveData("cart", cart);
+    updateCartCount();
+    displayCartItems();
+    alert("Item added to cart!");
+});
+
+updateCartCount();
+
+// OPEN CART
+
+basketButton.addEventListener("click", () => {
+    displayCartItems();
+    cartDrawer.classList.add("active");
+    cartOverlay.classList.add("active");
+});
+
+// CLOSE CART
+
+function closeCart() {
+    cartDrawer.classList.remove("active");
+    cartOverlay.classList.remove("active");
+}
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeCart();
+    }
+});
+closeCartBtn.addEventListener("click", closeCart);
+cartOverlay.addEventListener("click", closeCart);
+
+function displayCartItems() {
+    const cartItemsContainer = document.getElementById("cartItems");
+    const cartSubtotal = document.getElementById("cartSubtotal");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+
+    const cart = getData("cart");
+
+    if (cart.length === 0) {
+        cartItemsContainer.innerHTML = "<p>Your cart is empty.</p>";
+        cartSubtotal.textContent = "$0.00";
+        checkoutBtn.disabled = true;
+        return;
+    }
+
+    cartItemsContainer.innerHTML = cart.map(item => `
+        <div class="cart-item">
+            <h3>${item.name}</h3>
+            <p>$${item.price.toFixed(2)}</p>
+
+            <div class="cart-item-controls">
+                <button class="quantity-btn" data-id="${item.id}" data-action="decrease">−</button>
+
+                <span>${item.quantity}</span>
+
+                <button class="quantity-btn" data-id="${item.id}" data-action="increase">+</button>
+
+                <button class="remove-btn" data-id="${item.id}">Remove</button>
+            </div>
+
+            <p>Subtotal: $${(item.price * item.quantity).toFixed(2)}</p>
+        </div>
+    `).join("");
+
+    const subtotal = cart.reduce((total, item) => {
+        return total + item.price * item.quantity;
+    }, 0);
+
+    cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+    checkoutBtn.disabled = false;
+}
+
+function updateCartItem(productId, action) {
+    let cart = getData("cart");
+
+const item = cart.find(product => String(product.id) === String(productId));
+    if (!item) return;
+
+    if (action === "increase") {
+        item.quantity += 1;
+    } else if (action === "decrease") {
+        item.quantity -= 1;
+    }
+
+    cart = cart.filter(product => product.quantity > 0);
+
+    saveData("cart", cart);
+    updateCartCount();
+    displayCartItems();
+}
+
+// Handle quantity buttons and remove buttons
+document.getElementById("cartItems").addEventListener("click", event => {
+    const button = event.target.closest("button");
+
+    if (!button) return;
+
+    const productId = button.dataset.id;
+
+    if (button.classList.contains("quantity-btn")) {
+        updateCartItem(productId, button.dataset.action);
+    }
+
+    if (button.classList.contains("remove-btn")) {
+const cart = getData("cart").filter(item => String(item.id) !== String(productId));
+        saveData("cart", cart);
+        updateCartCount();
+        displayCartItems();
+    }
+});
