@@ -81,12 +81,11 @@ const defaultMenu = [
     }
 ];
 
-// Save initial data to LocalStorage
+
 if (localStorage.getItem("romduleMenu") === null) {
     localStorage.setItem("romduleMenu", JSON.stringify(defaultMenu));
 }
 
-// Load dishes from LocalStorage
 let dishes = JSON.parse(localStorage.getItem("romduleMenu")) || defaultMenu;
 
 const menuTable = document.getElementById("menuTable");
@@ -103,24 +102,24 @@ const dishName = document.getElementById("dishName");
 const dishCategory = document.getElementById("dishCategory");
 const dishPrice = document.getElementById("dishPrice");
 const dishStatus = document.getElementById("dishStatus");
-// const dishImage = document.getElementById("dishImage");
+
 
 let editingId = null;
 
-// Save menu to LocalStorage
+
 function saveMenu() {
     localStorage.setItem("romduleMenu",
         JSON.stringify(dishes));
 }
 
-// Protection and security
+
 function escapeHTML(value) {
     const element = document.createElement("div");
     element.textContent = value;
     return element.innerHTML;
 }
 
-// Display menu
+
 function renderMenu() {
 
     const keyword = searchInput.value.toLowerCase().trim();
@@ -194,31 +193,30 @@ function renderMenu() {
                 '</div>' +
             '</td>';
 
-        // Edit button
+       
         const editBtn = row.querySelector(".btn-edit");
 
         editBtn.addEventListener("click", function () {
             editDish(dish.id);
         });
 
-        // Delete button
+   
         const deleteBtn = row.querySelector(".btn-delete");
 
         deleteBtn.addEventListener("click", function () {
             deleteDish(dish.id);
         });
 
-        // Add row
+    
         menuTable.appendChild(row);
 
     });
 
 }
 
-// Search dishes
 searchInput.addEventListener("input", renderMenu);
 
-// Add button
+
 addBtn.addEventListener("click", function() {
 
     editingId = null;
@@ -231,14 +229,14 @@ addBtn.addEventListener("click", function() {
 
 });
 
-// Cancel btn
+
 cancelBtn.addEventListener("click", function() {
 
     dishDialog.close();
 
 });
 
-// Add and update dish
+
 dishForm.addEventListener("submit", event => {
 
     event.preventDefault();
@@ -258,7 +256,6 @@ dishForm.addEventListener("submit", event => {
 
     if (editingId !== null) {
 
-        // Update existing dish
         dishes = dishes.map(dish => {
 
             if (dish.id === editingId) {
@@ -279,7 +276,6 @@ dishForm.addEventListener("submit", event => {
 
     } else {
 
-        // Create a new dish
         const newDish = {
             id: Date.now(),
             name: name,
@@ -356,5 +352,4 @@ dishDialog.addEventListener("click", event => {
 
 });
 
-// Initial render
 renderMenu();

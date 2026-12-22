@@ -42,10 +42,6 @@ a {
     color: inherit;
     text-decoration: none;
 }
-
-
-/* reservation page*/
-
 .reservation-page {
     min-height: 100vh;
     display: flex;
@@ -57,51 +53,11 @@ a {
 .reservation-page main {
     flex: 1;
 }
-
 .reservation-page h1,
 .reservation-page h2,
 .reservation-page legend {
     font-family: Georgia, serif;
 }
-
-
-/*header*/
-
-.reservation-page .header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 24px;
-    padding: 16px 8%;
-    background: #1f4d3a;
-    color: #ffffff;
-}
-
-.reservation-page .logo {
-    font-family: Georgia, serif;
-    font-size: 1.3rem;
-    color: #b9975b;
-}
-
-.reservation-page .navigation {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 22px;
-}
-
-.reservation-page .navigation a {
-    padding: 4px 0;
-    border-bottom: 2px solid transparent;
-}
-
-.reservation-page .navigation a:hover,
-.reservation-page .navigation a[aria-current="page"] {
-    color: #b9975b;
-    border-color: #b9975b;
-}
-
-
 
 .reservation-intro {
     text-align: center;
@@ -118,9 +74,6 @@ a {
     color: #6b726d;
     font-size: 1rem;
 }
-
-
-/* main layout */
 
 .reservation-layout {
     display: grid;
@@ -301,10 +254,6 @@ a {
     color: #6b726d;
     text-align: center;
 }
-
-
-/* submit button*/
-
 .btn-submit {
     width: 100%;
     margin-top: 18px;
@@ -326,10 +275,6 @@ a {
     opacity: 0.5;
     cursor: not-allowed;
 }
-
-
-
-
 .confirmation {
     max-width: 560px;
     width: calc(100% - 40px);
