@@ -1,0 +1,158 @@
+.contact-intro {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.contact-intro h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.contact-intro p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.contact-form-section {
+    max-width: 700px;
+    margin: 0 auto 60px;
+    padding: 30px;
+}
+
+.contact-form-section h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+    outline: none;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #b9975b;
+}
+
+.contact-form-section button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1f4d3a;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.contact-form-section button:hover {
+    background-color: #163a2b;
+}
+
+.restaurant-info-section {
+    padding: 50px 8%;
+}
+
+.restaurant-info-section h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 35px;
+}
+
+.restaurant-info-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: stretch;
+}
+
+.restaurant-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-item h3 {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.info-item p {
+    line-height: 1.6;
+}
+
+.restaurant-location {
+    width: 100%;
+    min-height: 350px;
+}
+
+#restaurantMap {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f3f0e8;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    color: #777;
+    text-align: center;
+    padding: 20px;
+}
+
+
+@media (max-width: 768px) {
+    .contact-intro {
+        padding: 40px 15px;
+    }
+
+    .contact-intro h1 {
+        font-size: 2rem;
+    }
+
+    .contact-form-section {
+        padding: 20px;
+        margin-bottom: 40px;
+    }
+
+    .restaurant-info-section {
+        padding: 35px 20px;
+    }
+
+    .restaurant-info-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .restaurant-location,
+    #restaurantMap {
+        min-height: 250px;
+    }
+}

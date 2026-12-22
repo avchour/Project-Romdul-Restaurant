@@ -1,0 +1,402 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #faf5ed;
+    color: #292923;
+    min-height: 100vh;
+}
+
+
+
+.container {
+    width: 100%;
+    padding: 25px 30px;
+}
+
+
+
+.header {
+    margin-bottom: 35px;
+}
+
+.brand {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #a34c32;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand::before {
+    content: "";
+    width: 25px;
+    height: 1px;
+    background-color: #a34c32;
+}
+
+.header h1 {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #777777;
+}
+
+/* Filter section */
+
+.filter-section {
+    margin-bottom: 25px;
+}
+
+.filter-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.filter-group label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Order status and date */
+
+#orderStatus,
+#orderDate {
+    height: 48px;
+    padding: 10px 15px;
+    border: 1px solid #ccc9bf;
+    border-radius: 6px;
+    background-color: white;
+    color: #292923;
+    font-size: 14px;
+    outline: none;
+}
+
+#orderStatus {
+    width: 175px;
+    cursor: pointer;
+}
+
+#orderDate {
+    width: 160px;
+    cursor: pointer;
+}
+
+#orderStatus:focus,
+#orderDate:focus {
+    border-color: #a34c32;
+}
+
+/* Clear filters button */
+
+#clearBtn {
+    height: 48px;
+    padding: 10px 22px;
+    border: 1px solid #ccc9bf;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #292923;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#clearBtn:hover {
+    background-color: #eee7dc;
+}
+
+/* Order counter */
+
+#orderCount {
+    font-size: 14px;
+    color: #777777;
+    padding-bottom: 5px;
+}
+
+/* Table container */
+
+.table-container {
+    background-color: white;
+    border: 1px solid #dedbd3;
+    border-radius: 14px;
+    overflow-x: auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+/* Order table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+thead {
+    background-color: #f4f1e8;
+}
+
+th {
+    padding: 20px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: #666666;
+}
+
+td {
+    padding: 22px 16px;
+    border-top: 1px solid #dedede;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background-color: #fcfaf6;
+}
+
+
+
+.order-placed {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.order-time {
+    font-size: 12px;
+    color: #777777;
+}
+
+
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+
+.pending {
+    background-color: #f5e8d6;
+    color: #92651e;
+}
+
+
+.preparing {
+    background-color: #e5eaf4;
+    color: #34577b;
+}
+
+
+.ready {
+    background-color: #e5eee2;
+    color: #35634a;
+}
+
+.completed {
+    background-color: #e5eee2;
+    color: #35634a;
+}
+
+
+.cancelled {
+    background-color: #f7e0e0;
+    color: #b33c3c;
+}
+
+.btn-update {
+    background-color: transparent;
+    border: none;
+    color: #a34c32;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-update:hover {
+    background-color: #f8ede5;
+    border-radius: 6px;
+}
+
+
+.empty-message {
+    text-align: center;
+    padding: 40px;
+    color: #888888;
+    font-size: 15px;
+}
+
+
+#orderDialog {
+    width: 480px;
+    max-width: 90%;
+    max-height: 90vh;
+    padding: 30px;
+    margin: auto;
+    border: none;
+    border-radius: 12px;
+    background-color: white;
+    color: #292923;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+
+#orderDialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+
+#dialogTitle {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc9bf;
+    border-radius: 6px;
+    background-color: white;
+    color: #292923;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #a34c32;
+}
+
+
+.form-group input[readonly] {
+    background-color: #f5f3ef;
+    color: #777777;
+    cursor: default;
+}
+
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+
+
+#cancelBtn {
+    padding: 12px 20px;
+    border: 1px solid #ccc9bf;
+    border-radius: 6px;
+    background-color: white;
+    color: #555555;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#cancelBtn:hover {
+    background-color: #eeeeee;
+}
+
+
+
+.btn-primary {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #a34c32;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #803923;
+}
+
+
+@media screen and (max-width: 768px) {
+
+    .container {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 30px;
+    }
+
+    .brand {
+        font-size: 10px;
+    }
+
+    .filter-row {
+        gap: 12px;
+    }
+
+    .filter-group {
+        width: 100%;
+    }
+
+    #orderStatus,
+    #orderDate {
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 15px;
+    }
+
+    #orderDialog {
+        padding: 20px;
+    }
+
+}
