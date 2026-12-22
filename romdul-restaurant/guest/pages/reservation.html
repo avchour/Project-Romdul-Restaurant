@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reserve a Table | Romdul Restaurant</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="../css/pages/reservation.css">
 </head>
 
-<body class="reservation page">
+<body class="reservation-page">
     <header class="header">
         <a href="../index.html" class="logo">Romdul Restaurant</a>
         <nav class="navigation">
@@ -26,44 +26,123 @@
             <a href="contact.html">Contact</a>
         </nav>
     </header>
+
     <main>
-        <section class="reseravtion-intro">
+        <section class="reservation-intro">
             <h1>Reserve a Table</h1>
             <p>Pick a date, time and table, and we'll keep it ready for you.</p>
         </section>
+
         <div class="reservation-layout" id="reservationLayout">
             <form id="reservationForm" novalidate>
+
                 <fieldset class="step">
-                    <legend><span class="step-no">1</span> When and How many?</legend>
+                    <legend><span class="step-no">1</span> When and how many?</legend>
+
                     <div class="form-row">
                         <div class="form-group">
                             <label for="resDate">Date</label>
                             <input type="date" id="resDate" name="date" required>
                             <span class="field-error" data-error="date"></span>
                         </div>
+
                         <div class="form-group">
-                            <span class="label" id="guestLabel">Number of guests</span>
-                            <div class="stepper" role="group" aria-labelledby="">
-                                <button type="button" id="guestMinus" aria-label="Fewer guests">-</button>
-                                <output id="guestcount" aria-live="polite">2</output>
+                            <span class="label" id="guestsLabel">Number of guests</span>
+                            <div class="stepper" role="group" aria-labelledby="guestsLabel">
+                                <button type="button" id="guestMinus" aria-label="Fewer guests">−</button>
+                                <output id="guestCount" aria-live="polite">2</output>
                                 <button type="button" id="guestPlus" aria-label="More guests">+</button>
                             </div>
                             <span class="field-error" data-error="guests"></span>
                         </div>
-
                     </div>
+
                     <div class="form-group">
-                        <span class="label" id="timelabel">Time</span>
-                        <div class="time-grid" id="timeGrid" role="group" aria-labelledby="timelabel" tabindex="-1"></div>
-                        <span class="field-hint">Openn 10:00 AM - 10:00 PM.Last seating 9:00 PM. Tables are held for 90 minutes.</span>
+                        <span class="label" id="timeLabel">Time</span>
+                        <div class="time-grid" id="timeGrid" role="group" aria-labelledby="timeLabel" tabindex="-1"></div>
+                        <span class="field-hint">Open 10:00 AM – 10:00 PM. Last seating 9:00 PM. Tables are held for 90 minutes.</span>
                         <span class="field-error" data-error="time"></span>
                     </div>
+                </fieldset>
 
+                <fieldset class="step">
+                    <legend><span class="step-no">2</span> Choose your table</legend>
+
+                    <ul class="map-legend">
+                        <li><span class="swatch"></span> Available</li>
+                        <li><span class="swatch is-selected"></span> Your table</li>
+                        <li><span class="swatch is-booked"></span> Booked</li>
+                        <li><span class="swatch is-too-small"></span> Too small</li>
+                    </ul>
+
+                    <p class="field-hint map-hint">Tap a free table on the floor plan. Each table shows how many seats it has. On a phone, swipe sideways to see the whole room.</p>
+                    <div class="table-map" id="tableMap" tabindex="-1"></div>
+                    <p class="field-hint" id="mapNotice" aria-live="polite"></p>
+                    <span class="field-error" data-error="table"></span>
+                </fieldset>
+
+                <fieldset class="step">
+                    <legend><span class="step-no">3</span> Your details</legend>
+
+                    <div class="form-group">
+                        <label for="resName">Full name</label>
+                        <input type="text" id="resName" name="name" autocomplete="name" maxlength="60" placeholder="Your name" required>
+                        <span class="field-error" data-error="name"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resPhone">Phone number</label>
+                            <input type="tel" id="resPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="012 345 678" required>
+                            <span class="field-error" data-error="phone"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="resEmail">Email <span class="optional">(optional)</span></label>
+                            <input type="email" id="resEmail" name="email" autocomplete="email" placeholder="you@example.com">
+                            <span class="field-error" data-error="email"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resNote">Note <span class="optional">(optional)</span></label>
+                        <textarea id="resNote" name="note" rows="3" maxlength="300" placeholder="Birthday, high chair, allergies, quiet corner…"></textarea>
+                        <span class="field-hint" id="noteCount">0 / 300</span>
+                        <span class="field-error" data-error="note"></span>
+                    </div>
                 </fieldset>
             </form>
-            
 
+            <aside class="summary" aria-label="Reservation summary">
+                <h2>Your reservation</h2>
+                <dl>
+                    <div><dt>Date</dt><dd id="sumDate">—</dd></div>
+                    <div><dt>Time</dt><dd id="sumTime">—</dd></div>
+                    <div><dt>Guests</dt><dd id="sumGuests">2</dd></div>
+                    <div><dt>Table</dt><dd id="sumTable">—</dd></div>
+                </dl>
+                <button type="submit" form="reservationForm" class="btn-submit">Confirm reservation</button>
+                <p class="summary-note">No payment needed. We'll call if we need to adjust anything.</p>
+            </aside>
         </div>
+
+        <section class="confirmation" id="confirmation" hidden>
+            <div class="confirmation-icon" aria-hidden="true">✓</div>
+            <h2>Reservation received</h2>
+            <p>Thank you, <strong id="confName"></strong>. Our team will confirm your booking shortly.</p>
+            <div class="confirmation-code">
+                <span>Booking code</span>
+                <strong id="confCode"></strong>
+            </div>
+            <dl class="confirmation-details" id="confDetails"></dl>
+            <button type="button" class="btn-submit" id="newReservationBtn">Make another reservation</button>
+        </section>
     </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Romdul Restaurant. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="../js/reservation.js"></script>
 </body>
 </html>
