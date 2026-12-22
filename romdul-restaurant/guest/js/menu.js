@@ -119,8 +119,6 @@ window.addEventListener("resize", updateCarousel);
 
 displayProducts();
 
-// CART DRAWER ELEMENTS
-
 const basketButton = document.getElementById("basketButton");
 const cartDrawer = document.getElementById("cartDrawer");
 const cartOverlay = document.getElementById("cartOverlay");
