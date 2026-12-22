@@ -166,15 +166,11 @@ addToCartBtn.addEventListener("click", () => {
 
 updateCartCount();
 
-// OPEN CART
-
 basketButton.addEventListener("click", () => {
     displayCartItems();
     cartDrawer.classList.add("active");
     cartOverlay.classList.add("active");
 });
-
-// CLOSE CART
 
 function closeCart() {
     cartDrawer.classList.remove("active");
@@ -248,7 +244,6 @@ const item = cart.find(product => String(product.id) === String(productId));
     displayCartItems();
 }
 
-// Handle quantity buttons and remove buttons
 document.getElementById("cartItems").addEventListener("click", event => {
     const button = event.target.closest("button");
 
@@ -261,7 +256,7 @@ document.getElementById("cartItems").addEventListener("click", event => {
     }
 
     if (button.classList.contains("remove-btn")) {
-const cart = getData("cart").filter(item => String(item.id) !== String(productId));
+    const cart = getData("cart").filter(item => String(item.id) !== String(productId));
         saveData("cart", cart);
         updateCartCount();
         displayCartItems();

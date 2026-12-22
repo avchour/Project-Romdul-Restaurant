@@ -8,7 +8,6 @@
     margin: 0 auto;
 }
 
-
 .carousel-viewport {
     flex: 1;
     min-width: 0;
@@ -167,8 +166,6 @@
     }
 }
 
-/* MOBILE */
-
 @media (max-width: 480px) {
     .menu-carousel {
         gap: 6px;
@@ -201,8 +198,6 @@
     }
 }
 
-/* BASKET BUTTON */
-
 .basket-button {
     position: relative;
     border: none;
@@ -227,8 +222,6 @@
     justify-content: center;
 }
 
-/* CART OVERLAY */
-
 .cart-overlay {
     position: fixed;
     inset: 0;
@@ -243,8 +236,6 @@
     opacity: 1;
     visibility: visible;
 }
-
-/* CART DRAWER */
 
 .cart-drawer {
     position: fixed;
@@ -321,8 +312,6 @@
     opacity: 0.5;
     cursor: not-allowed;
 }
-
-/* CART ITEMS */
 
 .cart-item {
     padding: 15px 0;
