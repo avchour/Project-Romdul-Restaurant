@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Romdul Restaurant - Order Management</title>
+
+    <link rel="stylesheet" href="order.css">
+    <script src="order.js" defer></script>
+</head>
+<body>
+
+    <main class="container">
+
+        <!-- Header -->
+        <header class="header">
+
+            <div>
+                <p class="brand">
+                    ROMDUL RESTAURANT WORKSPACE
+                </p>
+
+                <h1>Every order, a little joy.</h1>
+
+                <p class="subtitle">
+                    Keep the kitchen moving and your guests in the loop.
+                </p>
+            </div>
+
+        </header>
+
+        <!-- Filter section -->
+        <section class="filter-section">
+
+            <div class="filter-row">
+
+                <!-- Order status -->
+                <div class="filter-group">
+
+                    <label for="orderStatus">Order status</label>
+
+                    <select id="orderStatus">
+
+                        <option value="All">All statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Preparing">Preparing</option>
+                        <option value="Ready">Ready</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+
+                    </select>
+
+                </div>
+
+        
+                <div class="filter-group">
+
+                    <label for="orderDate">Order date</label>
+
+                    <input type="date" id="orderDate">
+
+                </div>
+
+   
+                <button type="button" id="clearBtn">
+                    Clear filters
+                </button>
+
+                <span id="orderCount">0 orders</span>
+
+            </div>
+
+        </section>
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ORDER</th>
+                        <th>GUEST</th>
+                        <th>PLACED</th>
+                        <th>TYPE</th>
+                        <th>TOTAL</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="orderTable">
+                
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+
+    <dialog id="orderDialog">
+
+        <form id="orderForm">
+
+            <h2 id="dialogTitle">View & Update Order</h2>
+
+            <div class="form-group">
+
+                <label for="orderId">Order ID</label>
+
+                <input type="text" id="orderId" readonly>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="guestName">Guest name</label>
+
+                <input type="text" id="guestName" readonly>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="placedDate">Placed date</label>
+
+                <input type="text" id="placedDate" readonly>
+
+            </div>
+            <div class="form-group">
+
+                <label for="orderType">Order type</label>
+
+                <input type="text" id="orderType" readonly>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="orderTotal">Total ($)</label>
+
+                <input type="number" id="orderTotal" readonly>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="updateStatus">Order status</label>
+
+                <select id="updateStatus" required>
+
+                    <option value="Pending">Pending</option>
+                    <option value="Preparing">Preparing</option>
+                    <option value="Ready">Ready</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="button" id="cancelBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn-primary">
+                    Update order
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+</body>
+</html>
