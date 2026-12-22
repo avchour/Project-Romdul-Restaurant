@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Romdul Restaurant</title>
+
+    <link rel="stylesheet" href="../../shared/css/reset.css">
+    <link rel="stylesheet" href="../../shared/css/variables.css">
+    <link rel="stylesheet" href="../css/guest.css">
+    <link rel="stylesheet" href="../css/pages/checkout.css">
+
+    <script type="module" src="../js/checkout.js"></script>
+</head>
+
+<body>
+    <header class="header">
+        <a href="../index.html" class="logo">Romdul Restaurant</a>
+
+        <nav class="navigation">
+            <a href="../index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main class="checkout-page">
+
+        <section class="checkout-intro">
+            <h1>Checkout</h1>
+            <p>Complete your order details.</p>
+        </section>
+
+        <div class="checkout-container">
+
+            <section class="customer-information">
+                <h2>Delivery Information</h2>
+
+                <form id="checkoutForm">
+
+                    <div class="form-group">
+                        <label for="customerName">Full Name</label>
+                        <input type="text" id="customerName"
+                            name="customerName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number</label>
+                        <input type="tel" id="customerPhone"
+                            name="customerPhone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerEmail">Email Address (Optional)</label>
+                        <input type="email" id="customerEmail"
+                            name="customerEmail">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerAddress">Delivery Address</label>
+                        <textarea id="customerAddress"
+                            name="customerAddress" rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deliveryNote">Delivery Instructions (Optional)</label>
+                        <textarea id="deliveryNote"
+                            name="deliveryNote" rows="3"></textarea>
+                    </div>
+
+                    <h2>Payment Method</h2>
+
+                    <div class="payment-options">
+                        <label>
+                            <input type="radio" name="paymentMethod"
+                                value="Cash on Delivery" required>
+                            Cash on Delivery
+                        </label>
+
+                        <label>
+                            <input type="radio" name="paymentMethod"
+                                value="KHQR Demo">
+                            KHQR / Bakong (Demo)
+                        </label>
+                    </div>
+
+                    <p class="demo-notice">
+                        KHQR payment is simulated for university demonstration.
+                        No real money will be transferred.
+                    </p>
+
+                </form>
+            </section>
+
+            <aside class="checkout-order-summary">
+                <h2>Your Order</h2>
+
+                <div id="checkoutItems">
+                </div>
+
+                <div class="checkout-totals">
+                    <div>
+                        <span>Subtotal</span>
+                        <span id="checkoutSubtotal">$0.00</span>
+                    </div>
+
+                    <div>
+                        <span>Delivery Fee</span>
+                        <span id="checkoutDelivery">$0.00</span>
+                    </div>
+
+                    <div class="checkout-total">
+                        <strong>Total</strong>
+                        <strong id="checkoutTotal">$0.00</strong>
+                    </div>
+                </div>
+
+                <button type="submit" form="checkoutForm"
+                    id="placeOrderBtn">
+                    Continue to Payment
+                </button>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Romdul Restaurant. All rights reserved.</p>
+    </footer>
+</body>
+</html>
