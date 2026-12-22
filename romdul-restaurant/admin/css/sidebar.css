@@ -1,0 +1,385 @@
+
+/* =========================================
+   ROMDUL RESTAURANT
+   ADMIN SIDEBAR STYLES
+========================================= */
+
+
+/* =========================================
+   1. DESKTOP SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 250px;
+    flex: 0 0 250px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px 20px;
+
+    background: #F4EEE3;
+    border-right: 1px solid #E5DED3;
+}
+
+
+/* Sidebar heading */
+
+.sidebar-heading {
+    margin: 0 0 35px;
+    padding: 0 15px;
+}
+
+.sidebar-heading p {
+    margin: 0;
+
+    color: #77736D;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   2. SIDEBAR NAVIGATION
+========================================= */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+
+/* Navigation links */
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 15px;
+
+    border-radius: 7px;
+
+    color: #77736D;
+    font-size: 13px;
+
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+
+
+/* SVG outline icons */
+
+.sidebar-link svg {
+    width: 22px;
+    height: 22px;
+
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: stroke 0.2s;
+}
+
+
+/* Navigation text */
+
+.sidebar-link span {
+    display: inline-block;
+}
+
+
+/* Hover effect */
+
+.sidebar-link:hover {
+    background: #EAE1D4;
+    color: #263D32;
+}
+
+
+/* Active navigation link */
+
+.sidebar-link.active {
+    background: #B87550;
+    color: #FFFFFF;
+}
+
+.sidebar-link.active svg {
+    stroke: #FFFFFF;
+}
+
+
+/* =========================================
+   3. SIDEBAR BOTTOM
+========================================= */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 35px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* Reset demo data button */
+
+.sidebar-bottom button {
+    width: 100%;
+    padding: 13px 10px;
+
+    background: transparent;
+    border: 1px solid #D1C7B8;
+    border-radius: 6px;
+
+    color: #55514B;
+    font-size: 12px;
+
+    transition: background 0.2s;
+}
+
+.sidebar-bottom button:hover {
+    background: #EAE1D4;
+}
+
+
+/* Visit website link */
+
+.sidebar-bottom a {
+    padding-left: 10px;
+
+    color: #77736D;
+    font-size: 12px;
+}
+
+.sidebar-bottom a:hover {
+    color: #263D32;
+}
+
+
+/* =========================================
+   4. TABLET SIDEBAR
+   601px - 1023px
+========================================= */
+
+@media (max-width: 1023px) {
+
+    .sidebar {
+        width: 100%;
+        flex: none;
+
+        padding: 20px 25px;
+
+        border-right: none;
+        border-bottom: 1px solid #E5DED3;
+    }
+
+    .sidebar-heading {
+        margin-bottom: 15px;
+        padding-left: 5px;
+    }
+
+    /* Three-column admin navigation */
+
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .sidebar-link {
+        padding: 13px 10px;
+        font-size: 12px;
+    }
+
+    .sidebar-link svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Bottom actions */
+
+    .sidebar-bottom {
+        margin-top: 18px;
+        padding-top: 10px;
+
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .sidebar-bottom button {
+        width: auto;
+    }
+
+}
+
+
+/* =========================================
+   5. SMARTPHONE SIDEBAR
+   600px AND BELOW
+========================================= */
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        width: 100%;
+        flex: none;
+
+        padding: 18px 24px;
+
+        border-right: none;
+        border-bottom: 1px solid #E5DED3;
+    }
+
+    /* Hide YOUR RESTAURANT heading */
+
+    .sidebar-heading {
+        display: none;
+    }
+
+
+    /* Horizontal navigation with wrapping */
+
+    .sidebar-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+
+        gap: 8px 10px;
+    }
+
+
+    /* Individual navigation links */
+
+    .sidebar-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        width: auto;
+        padding: 14px 15px;
+
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+
+    /* Smaller smartphone icons */
+
+    .sidebar-link svg {
+        width: 19px;
+        height: 19px;
+    }
+
+
+    /* Sidebar bottom actions */
+
+    .sidebar-bottom {
+        margin-top: 15px;
+        padding-top: 0;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+
+        gap: 20px;
+    }
+
+    .sidebar-bottom button {
+        width: auto;
+        padding: 15px 18px;
+        font-size: 13px;
+    }
+
+    .sidebar-bottom a {
+        padding-left: 5px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
+   6. SMALL SMARTPHONES
+   380px AND BELOW
+========================================= */
+
+@media (max-width: 380px) {
+
+    .sidebar {
+        padding: 15px;
+    }
+
+    .sidebar-nav {
+        gap: 7px;
+    }
+
+    .sidebar-link {
+        padding: 11px 9px;
+        gap: 6px;
+        font-size: 11px;
+    }
+
+    .sidebar-link svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .sidebar-bottom {
+        gap: 12px;
+    }
+
+    .sidebar-bottom button {
+        padding: 11px;
+        font-size: 11px;
+    }
+
+    .sidebar-bottom a {
+        font-size: 11px;
+    }
+
+}
+
+/* Compact sidebar for tablet and mobile */
+@media (max-width: 1023px) {
+    .sidebar {
+        padding: 12px 24px;
+        gap: 10px;
+    }
+
+    .sidebar-heading {
+        display: none;
+    }
+
+    .sidebar-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+    }
+
+    .sidebar-link {
+        padding: 10px 14px;
+        font-size: 14px;
+        gap: 6px;
+    }
+
+    .sidebar-link svg {
+        width: 18px;
+        height: 18px;
+    }
+}

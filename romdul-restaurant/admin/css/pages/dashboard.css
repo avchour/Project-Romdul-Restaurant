@@ -1,0 +1,1122 @@
+/* =========================================
+   ROMDUL RESTAURANT
+   RESPONSIVE DASHBOARD STYLES
+========================================= */
+
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #F8F5EF;
+    color: #292923;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   2. ANNOUNCEMENT BAR
+========================================= */
+
+.announcement-bar {
+    width: 100%;
+    padding: 11px 15px;
+    background: #B44730;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.announcement-bar p {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.announcement-bar span {
+    margin: 0 8px;
+}
+
+
+/* =========================================
+   3. WEBSITE HEADER
+========================================= */
+
+.website-header {
+    width: 100%;
+    min-height: 90px;
+    padding: 18px 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: #FBF8F2;
+    border-bottom: 1px solid #E8E0D4;
+}
+
+
+/* Restaurant logo */
+
+.restaurant-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #EAE3D6;
+    border-radius: 50%;
+    font-size: 23px;
+}
+
+.brand-text h1 {
+    margin: 0;
+    color: #263D32;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+}
+
+.brand-text p {
+    margin: 5px 0 0;
+    color: #82796D;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   4. WEBSITE NAVIGATION
+========================================= */
+
+.website-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.website-nav a {
+    color: #55514B;
+    font-size: 13px;
+    transition: color 0.2s;
+}
+
+.website-nav a:hover {
+    color: #B87550;
+}
+
+
+/* Hamburger button: hidden on desktop */
+
+.menu-toggle {
+    display: none;
+    padding: 8px 10px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: #292923;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   5. HEADER ACTIONS
+   Cart, Account and Book a table
+========================================= */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-shrink: 0;
+}
+
+
+/* Shopping bag */
+
+.cart-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 32px;
+
+    color: #292923;
+}
+
+.cart-link svg {
+    width: 23px;
+    height: 23px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* Cart quantity */
+
+.cart-count {
+    position: absolute;
+    top: -7px;
+    right: -9px;
+
+    width: 23px;
+    height: 23px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #B44730;
+    color: #FFFFFF;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* Account icon */
+
+.account-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 32px;
+
+    color: #292923;
+}
+
+.account-link svg {
+    width: 23px;
+    height: 23px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* Icon hover */
+
+.cart-link:hover,
+.account-link:hover {
+    color: #B87550;
+}
+
+
+/* Book a table button */
+
+.book-table-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    padding: 12px 22px;
+
+    background: #B44730;
+    color: #FFFFFF;
+
+    border-radius: 5px;
+
+    font-size: 13px;
+    white-space: nowrap;
+
+    transition: background 0.2s;
+}
+
+.book-table-button:hover {
+    background: #963A28;
+}
+
+
+/* =========================================
+   6. MAIN ADMIN LAYOUT
+========================================= */
+
+.admin-layout {
+    display: flex;
+    align-items: stretch;
+
+    width: 100%;
+    min-height: 850px;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* =========================================
+   7. WORKSPACE HEADER
+========================================= */
+
+.workspace-header {
+    min-height: 90px;
+    padding: 20px 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: #FFFFFF;
+    border-bottom: 1px solid #EAE5DD;
+}
+
+.workspace-title h2 {
+    margin: 0 0 6px;
+
+    color: #263D32;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: normal;
+}
+
+.workspace-title p {
+    margin: 0;
+    color: #89847D;
+    font-size: 12px;
+}
+
+
+/* Admin user */
+
+.admin-user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    color: #55514B;
+    font-size: 13px;
+}
+
+.admin-user button {
+    padding: 12px 18px;
+
+    background: transparent;
+    border: 1px solid #D8CEBE;
+    border-radius: 5px;
+
+    color: #263D32;
+    font-size: 13px;
+}
+
+.admin-user button:hover {
+    background: #F4EEE3;
+}
+
+
+/* =========================================
+   8. DASHBOARD CONTENT
+========================================= */
+
+.dashboard-content {
+    width: 100%;
+    max-width: 1500px;
+
+    margin: 0 auto;
+    padding: 40px;
+}
+
+
+/* Dashboard introduction */
+
+.dashboard-intro {
+    margin-bottom: 30px;
+}
+
+.section-label {
+    margin: 0 0 12px;
+
+    color: #B87550;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.dashboard-intro h1 {
+    margin: 0 0 12px;
+
+    color: #263D32;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.dashboard-intro>p:last-child {
+    margin: 0;
+
+    color: #89847D;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   9. STATISTICS CARDS
+========================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    min-width: 0;
+    padding: 23px;
+
+    background: #FFFFFF;
+    border: 1px solid #EEE9E1;
+    border-radius: 8px;
+
+    box-shadow: 0 3px 12px rgba(38, 61, 50, 0.03);
+}
+
+.stat-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.stat-heading p {
+    margin: 0;
+    color: #77736D;
+    font-size: 12px;
+}
+
+.stat-heading span {
+    color: #B87550;
+    font-size: 21px;
+}
+
+
+/* Statistics icons */
+
+.stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #B44730;
+    flex-shrink: 0;
+}
+
+.stat-icon svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+.stat-card h2 {
+    margin: 17px 0 8px;
+
+    color: #263D32;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+}
+
+.stat-card>p {
+    margin: 0;
+
+    color: #99938A;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   10. DASHBOARD PANELS
+========================================= */
+
+.dashboard-panel {
+    margin-bottom: 22px;
+    padding: 25px;
+
+    background: #FFFFFF;
+    border: 1px solid #EEE9E1;
+    border-radius: 8px;
+
+    box-shadow: 0 3px 12px rgba(38, 61, 50, 0.03);
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.panel-header h2 {
+    margin: 0;
+
+    color: #263D32;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.panel-header>span {
+    color: #99938A;
+    font-size: 11px;
+}
+
+.panel-header a {
+    color: #B87550;
+    font-size: 12px;
+}
+
+.panel-header a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   11. WEEKLY SALES CHART
+========================================= */
+
+.sales-chart {
+    display: flex;
+    gap: 12px;
+    height: 230px;
+}
+
+.chart-y-labels {
+    width: 40px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding-bottom: 24px;
+
+    color: #99938A;
+    font-size: 10px;
+    text-align: right;
+}
+
+.chart-content {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.chart-grid-lines {
+    position: absolute;
+    inset: 0 0 24px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.chart-grid-lines span {
+    width: 100%;
+    border-top: 1px solid #EEE9E1;
+}
+
+.chart-bars {
+    position: relative;
+
+    height: 100%;
+
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+.chart-column {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.chart-bar {
+    width: min(38px, 75%);
+    min-height: 5px;
+
+    background: #B87550;
+    border-radius: 4px 4px 0 0;
+
+    transition: background 0.2s;
+}
+
+.chart-bar:hover {
+    background: #263D32;
+}
+
+.chart-column span {
+    color: #89847D;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   12. TABLES
+========================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: #F8F5EF;
+}
+
+th {
+    padding: 14px 12px;
+
+    color: #77736D;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 16px 12px;
+
+    color: #55514B;
+    border-bottom: 1px solid #EEE9E1;
+
+    font-size: 12px;
+}
+
+.empty-message {
+    padding: 25px;
+    color: #99938A;
+    text-align: center;
+}
+
+
+/* =========================================
+   13. DEMO NOTICE
+========================================= */
+
+.demo-notice {
+    margin: 25px 0;
+    padding: 17px 20px;
+
+    background: #F2EBDD;
+    border-left: 3px solid #B87550;
+    border-radius: 4px;
+
+    color: #77736D;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.demo-notice strong {
+    color: #263D32;
+}
+
+
+/* =========================================
+   14. WEBSITE FOOTER
+========================================= */
+
+.website-footer {
+    padding: 45px 5% 20px;
+
+    background: #263D32;
+    color: #FFFFFF;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 35px;
+
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-bottom: 35px;
+}
+
+.footer-grid h2 {
+    margin: 0 0 15px;
+
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+}
+
+.footer-grid h3 {
+    margin: 0 0 15px;
+
+    color: #E6C5A6;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.footer-grid p,
+.footer-grid a {
+    display: block;
+    margin: 0 0 10px;
+
+    color: #D5D8D2;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.footer-grid a:hover {
+    color: #FFFFFF;
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 20px;
+
+    border-top: 1px solid #52675B;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #C2CBC3;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   15. TABLET RESPONSIVENESS
+   601px - 1023px
+========================================= */
+
+@media (max-width: 1023px) {
+
+    /* Website header */
+
+    .website-header {
+        position: relative;
+
+        flex-wrap: wrap;
+        padding: 18px 25px;
+        gap: 15px;
+    }
+
+    /* Show hamburger button */
+
+    .menu-toggle {
+        display: block;
+        order: 3;
+        margin-left: 0;
+    }
+
+    /* Hide website navigation initially */
+
+    .website-nav {
+        display: none;
+
+        order: 4;
+        width: 100%;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    /* Display navigation when opened */
+
+    .website-nav.is-open {
+        display: flex;
+    }
+
+    .website-nav a {
+        display: block;
+        width: 100%;
+
+        padding: 18px 5px;
+
+        border-top: 1px solid #E8E0D4;
+
+        color: #292923;
+        font-size: 15px;
+    }
+
+    .website-nav a:hover {
+        color: #B87550;
+    }
+
+    /* Header actions */
+
+    .header-actions {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .header-actions .book-table-button {
+        display: none;
+    }
+
+
+    /* Admin layout */
+
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .main-content {
+        width: 100%;
+    }
+
+
+    /* Workspace */
+
+    .workspace-header {
+        padding: 20px 25px;
+    }
+
+
+    /* Dashboard */
+
+    .dashboard-content {
+        padding: 30px 25px;
+    }
+
+
+    /* Two cards per row */
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
+    /* Footer */
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   16. SMARTPHONE RESPONSIVENESS
+   600px AND BELOW
+========================================= */
+
+@media (max-width: 600px) {
+
+    /* Announcement bar */
+
+    .announcement-bar {
+        padding: 10px;
+    }
+
+    .announcement-bar p {
+        font-size: 10px;
+    }
+
+
+    /* Website header */
+
+    .website-header {
+        padding: 15px 24px;
+        gap: 12px;
+    }
+
+
+    /* Restaurant logo */
+
+    .brand-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand-text h1 {
+        font-size: 20px;
+    }
+
+    .brand-text p {
+        font-size: 9px;
+    }
+
+
+    /* Hamburger button */
+
+    .menu-toggle {
+        padding: 7px 10px;
+        font-size: 22px;
+    }
+
+
+    /* Website navigation */
+
+    .website-nav a {
+        padding: 18px 5px;
+        font-size: 15px;
+    }
+
+
+    /* Cart and account icons */
+
+    .header-actions {
+        gap: 18px;
+    }
+
+    .cart-link svg,
+    .account-link svg {
+        width: 22px;
+        height: 22px;
+    }
+
+
+    /* Workspace header */
+
+    .workspace-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 20px 24px;
+        gap: 10px;
+    }
+
+    .workspace-title h2 {
+        font-size: 17px;
+    }
+
+    .workspace-title p {
+        font-size: 12px;
+    }
+
+    .admin-user {
+        width: auto;
+        justify-content: flex-end;
+    }
+
+    .admin-user span {
+        display: none;
+    }
+
+    .admin-user button {
+        white-space: nowrap;
+        padding: 12px 15px;
+    }
+
+
+    /* Dashboard content */
+
+    .dashboard-content {
+        padding: 30px 24px;
+    }
+
+    .dashboard-intro {
+        margin-bottom: 25px;
+    }
+
+    .dashboard-intro h1 {
+        font-size: 30px;
+    }
+
+    .dashboard-intro>p:last-child {
+        font-size: 13px;
+    }
+
+
+    /* Two statistics cards per row */
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .stat-heading p {
+        font-size: 12px;
+    }
+
+    .stat-heading span {
+        font-size: 18px;
+    }
+
+    .stat-card h2 {
+        font-size: 28px;
+    }
+
+    .stat-card>p {
+        font-size: 11px;
+    }
+
+
+    /* Dashboard panels */
+
+    .dashboard-panel {
+        padding: 18px;
+        margin-bottom: 16px;
+    }
+
+    .panel-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .panel-header h2 {
+        font-size: 18px;
+    }
+
+
+    /* Sales chart */
+
+    .sales-chart {
+        height: 190px;
+        gap: 5px;
+    }
+
+    .chart-y-labels {
+        width: 32px;
+        font-size: 9px;
+    }
+
+    .chart-bars {
+        gap: 5px;
+    }
+
+    .chart-column span {
+        font-size: 9px;
+    }
+
+
+    /* Tables */
+
+    .table-container table {
+        min-width: 550px;
+    }
+
+
+    /* Demo notice */
+
+    .demo-notice {
+        padding: 14px;
+        font-size: 11px;
+    }
+
+
+    /* Footer */
+
+    .website-footer {
+        padding: 35px 20px 18px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+}
+
+
+/* =========================================
+   17. SMALL SMARTPHONES
+   380px AND BELOW
+========================================= */
+
+@media (max-width: 380px) {
+
+    .brand-text h1 {
+        font-size: 17px;
+    }
+
+    .dashboard-content {
+        padding: 22px 15px;
+    }
+
+    .dashboard-intro h1 {
+        font-size: 25px;
+    }
+
+    .panel-header h2 {
+        font-size: 16px;
+    }
+
+    /* Stack cards on very narrow screens */
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
