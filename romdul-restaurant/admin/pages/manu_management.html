@@ -1,75 +1,199 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Romdul Restaurant Workspace</title>
+    <title>Romdul Restaurant - Menu Management</title>
 
-    <link rel="stylesheet" href="../css/pages/manu.css">
+    <link rel="stylesheet" href="../css/manu.css">
     <script src="../js/manu.js" defer></script>
 </head>
+
 <body>
 
-    <main class="container">
+    <nav class="navbar">
 
-      
-        <header class="header">
-            <div>
-                <p class="brand">
-                    ROMDUL RESTAURANT WORKSPACE
-                </p>
+        <div class="nav-container">
 
-                <h1>Made for your menu.</h1>
+            <a href="../../index.html" class="logo">
 
-                <p class="subtitle">
-                    Fresh ideas, seasonal updates, and the dishes your guests love.
-                </p>
+                <span class="logo-icon">♧</span>
+
+                <div>
+                    <h2>Romdul Restaurant</h2>
+                    <p>KITCHEN & COMMUNITY</p>
+                </div>
+
+            </a>
+
+            <div class="nav-links">
+
+                <a href="../../index.html">Home</a>
+                <a href="../../menu.html">Our Menu</a>
+                <a href="../../story.html">Our Story</a>
+                <a href="../../reservation.html">Reservations</a>
+                <a href="../../contact.html">Contact</a>
+
             </div>
 
-            <button class="btn-primary" id="addBtn">
-                + &nbsp; Add a dish
-            </button>
-        </header>
+            <div class="nav-actions">
 
-     
-        <section class="search-section">
+                <a href="../../cart.html">🛍</a>
 
-            <label for="searchInput">Find a dish</label>
+                <a href="../../login.html">♙</a>
 
-            <div class="search-row">
-                <input
-                    type="search"
-                    id="searchInput"
-                    placeholder="Search the menu..."
-                >
+                <a href="../../reservation.html" class="book-btn">
+                    Book a table
+                </a>
 
-                <span id="dishCount">0 dishes</span>
             </div>
 
-        </section>
-
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>DISH</th>
-                        <th>CATEGORY</th>
-                        <th>PRICE</th>
-                        <th>AVAILABILITY</th>
-                        <th>ACTIONS</th>
-                    </tr>
-                </thead>
-
-                <tbody id="menuTable">
-                  
-                </tbody>
-            </table>
         </div>
 
-    </main>
+    </nav>
 
+    <div class="workspace">
+
+        <aside class="sidebar">
+
+            <div>
+
+                <p class="sidebar-title">YOUR RESTAURANT</p>
+
+                <div class="sidebar-links">
+
+                    <a href="dashboard.html">
+                        <span>▥</span>
+                        Dashboard
+                    </a>
+
+                    <a href="manu_management.html" class="active">
+                        <span>♧</span>
+                        Menu management
+                    </a>
+
+                    <a href="order.html">
+                        <span>♙</span>
+                        Orders
+                    </a>
+
+                    <a href="reservation_management.html">
+                        <span>▦</span>
+                        Reservations
+                    </a>
+
+                    <a href="report.html">
+                        <span>▥</span>
+                        Reports
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <button id="resetBtn">Reset demo data</button>
+
+                <a href="../../index.html">← Visit website</a>
+
+            </div>
+
+        </aside>
+
+        <div class="main-content">
+
+            <div class="workspace-header">
+
+                <div>
+
+                    <h4>Restaurant workspace</h4>
+
+                    <p>Local demo · this browser only</p>
+
+                </div>
+
+                <div class="admin-info">
+
+                    <span>Welcome, Admin</span>
+
+                    <a href="../../login.html" class="logout-btn">
+                        Log out
+                    </a>
+
+                </div>
+
+            </div>
+
+            <main class="container">
+
+                <header class="header">
+
+                    <div>
+
+                        <p class="brand">
+                            ROMDUL RESTAURANT WORKSPACE
+                        </p>
+
+                        <h1>Made for your menu.</h1>
+
+                        <p class="subtitle">
+                            Fresh ideas, seasonal updates, and the dishes your guests love.
+                        </p>
+
+                    </div>
+
+                    <button id="addBtn">＋ Add a dish</button>
+
+                </header>
+
+                <section class="search-section">
+
+                    <label for="searchInput">Find a dish</label>
+
+                    <div class="search-row">
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search the menu..."
+                        >
+
+                        <span id="dishCount">0 dishes</span>
+
+                    </div>
+
+                </section>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>DISH</th>
+                                <th>CATEGORY</th>
+                                <th>PRICE</th>
+                                <th>AVAILABILITY</th>
+                                <th>ACTIONS</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="menuTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
 
     <dialog id="dishDialog">
 
@@ -78,22 +202,30 @@
             <h2 id="dialogTitle">Add a dish</h2>
 
             <div class="form-group">
+
                 <label for="dishName">Dish name</label>
+
                 <input type="text" id="dishName" required>
+
             </div>
 
             <div class="form-group">
+
                 <label for="dishCategory">Category</label>
 
                 <select id="dishCategory" required>
+
                     <option value="Starters">Starters</option>
-                    <option value="Main Courses">Main Courses</option>
+                    <option value="Mains">Mains</option>
                     <option value="Desserts">Desserts</option>
                     <option value="Drinks">Drinks</option>
+
                 </select>
+
             </div>
 
             <div class="form-group">
+
                 <label for="dishPrice">Price ($)</label>
 
                 <input
@@ -103,15 +235,34 @@
                     step="0.01"
                     required
                 >
+
             </div>
 
             <div class="form-group">
+
                 <label for="dishStatus">Availability</label>
 
                 <select id="dishStatus">
+
                     <option value="Available">Available</option>
                     <option value="Unavailable">Unavailable</option>
+
                 </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="dishImage">Dish image</label>
+
+                <input
+                    type="file"
+                    id="dishImage"
+                    accept="image/*"
+                >
+
+                <img id="imagePreview" alt="Dish preview" hidden>
+
             </div>
 
             <div class="form-actions">
@@ -130,5 +281,94 @@
 
     </dialog>
 
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-section">
+
+                <div class="logo footer-logo">
+
+                    <span class="logo-icon">♧</span>
+
+                    <div>
+
+                        <h2>Romdul Restaurant</h2>
+
+                        <p>KITCHEN & COMMUNITY</p>
+
+                    </div>
+
+                </div>
+
+                <p>
+                    Seasonal ingredients. Honest cooking.
+                    A little something to bring us together.
+                </p>
+
+                <div class="social-links">
+
+                    <a href="https://www.instagram.com/">
+                        Instagram ↗
+                    </a>
+
+                    <a href="https://www.facebook.com/">
+                        Facebook ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-section">
+
+                <h4>Make yourself at home</h4>
+
+                <a href="../../menu.html">Our menu</a>
+
+                <a href="../../story.html">Our story</a>
+
+                <a href="../../reservation.html">Book a table</a>
+
+                <a href="../../login.html">Staff sign in</a>
+
+            </div>
+
+            <div class="footer-section">
+
+                <h4>Come on over</h4>
+
+                <p>
+                    124 Olive Street, West Village
+                    New York, NY 10014
+                </p>
+
+                <p>(212) 555-0148</p>
+
+                <p>hello@romdulrestaurant.example</p>
+
+            </div>
+
+            <div class="footer-section">
+
+                <h4>There's always a seat for you</h4>
+
+                <p>Monday – Thursday 11 am – 9 pm</p>
+
+                <p>Friday – Saturday 11 am – 10 pm</p>
+
+                <p>Sunday 11 am – 8 pm</p>
+
+                <p>
+                    Walk-ins welcome. Good times guaranteed.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
 </body>
+
 </html>

@@ -1,5 +1,3 @@
-
-
 * {
     margin: 0;
     padding: 0;
@@ -13,40 +11,246 @@ body {
     min-height: 100vh;
 }
 
-
-
-.container {
-    width: 100%;
-    padding: 25px 30px;
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
-
-
-.header {
-    margin-bottom: 35px;
+button,
+select,
+input {
+    font-family: inherit;
 }
 
-.brand {
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    color: #a34c32;
-    margin-bottom: 20px;
+button {
+    cursor: pointer;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding: 18px 8%;
+    background-color: #faf5ed;
+    border-top: 2px solid #ad432b;
+    border-bottom: 1px solid #dedbd3;
+}
+
+.logo {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
+.logo-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #ad432b;
+    border-radius: 50%;
+    color: #ad432b;
+    font-size: 23px;
+}
+
+.logo h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+}
+
+.logo p {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin-top: 5px;
+    color: #777777;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-size: 13px;
+}
+
+.nav-links a:hover {
+    color: #ad432b;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.book-btn {
+    background-color: #ad432b;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.book-btn:hover {
+    background-color: #893321;
+}
+
+.workspace {
+    display: flex;
+    min-height: 700px;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 200px;
+    flex-shrink: 0;
+    padding: 28px 10px;
+    background-color: #f3eee4;
+    border-right: 1px solid #dedbd3;
+}
+
+.sidebar-title {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #777777;
+    margin: 0 12px 25px;
+}
+
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    color: #777777;
+}
+
+.sidebar-links a span {
+    font-size: 18px;
+}
+
+.sidebar-links a:hover {
+    background-color: #e8e1d5;
+}
+
+.sidebar-links a.active {
+    background-color: #ad432b;
+    color: white;
+}
+
+.sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+#resetBtn {
+    padding: 12px;
+    border: 1px solid #ccc9bf;
+    border-radius: 6px;
+    background-color: transparent;
+    font-size: 13px;
+}
+
+#resetBtn:hover {
+    background-color: #e8e1d5;
+}
+
+.sidebar-bottom a {
+    font-size: 13px;
+    color: #777777;
+    padding-left: 12px;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.workspace-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 30px;
+    background-color: white;
+    border-bottom: 1px solid #dedbd3;
+}
+
+.workspace-header h4 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.workspace-header p {
+    font-size: 12px;
+    color: #777777;
+}
+
+.admin-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 13px;
+}
+
+.logout-btn {
+    padding: 12px 16px;
+    border: 1px solid #ccc9bf;
+    border-radius: 6px;
+    background-color: white;
+}
+
+.logout-btn:hover {
+    background-color: #f3eee4;
+}
+
+.container {
+    width: 100%;
+    padding: 30px;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ad432b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
 .brand::before {
     content: "";
-    width: 25px;
+    width: 24px;
     height: 1px;
-    background-color: #a34c32;
+    background-color: #ad432b;
 }
 
 .header h1 {
     font-family: Georgia, serif;
-    font-size: 40px;
+    font-size: 36px;
     font-weight: normal;
     margin-bottom: 10px;
 }
@@ -56,16 +260,14 @@ body {
     color: #777777;
 }
 
-/* Filter section */
-
 .filter-section {
-    margin-bottom: 25px;
+    margin-bottom: 22px;
 }
 
 .filter-row {
     display: flex;
     align-items: flex-end;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: wrap;
 }
 
@@ -76,82 +278,64 @@ body {
 }
 
 .filter-group label {
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 13px;
 }
-
-/* Order status and date */
 
 #orderStatus,
 #orderDate {
-    height: 48px;
-    padding: 10px 15px;
+    height: 44px;
+    padding: 10px 14px;
     border: 1px solid #ccc9bf;
     border-radius: 6px;
     background-color: white;
     color: #292923;
-    font-size: 14px;
+    font-size: 13px;
     outline: none;
 }
 
 #orderStatus {
-    width: 175px;
-    cursor: pointer;
+    width: 160px;
 }
 
 #orderDate {
-    width: 160px;
-    cursor: pointer;
+    width: 150px;
 }
 
 #orderStatus:focus,
 #orderDate:focus {
-    border-color: #a34c32;
+    border-color: #ad432b;
 }
 
-/* Clear filters button */
-
 #clearBtn {
-    height: 48px;
-    padding: 10px 22px;
+    height: 44px;
+    padding: 10px 20px;
     border: 1px solid #ccc9bf;
     border-radius: 6px;
     background-color: transparent;
-    color: #292923;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: 0.2s;
+    font-size: 13px;
 }
 
 #clearBtn:hover {
     background-color: #eee7dc;
 }
 
-/* Order counter */
-
 #orderCount {
-    font-size: 14px;
+    font-size: 13px;
     color: #777777;
     padding-bottom: 5px;
 }
 
-/* Table container */
-
 .table-container {
     background-color: white;
     border: 1px solid #dedbd3;
-    border-radius: 14px;
+    border-radius: 12px;
     overflow-x: auto;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
 }
-
-/* Order table */
 
 table {
     width: 100%;
+    min-width: 850px;
     border-collapse: collapse;
-    min-width: 900px;
 }
 
 thead {
@@ -159,26 +343,24 @@ thead {
 }
 
 th {
-    padding: 20px 16px;
-    text-align: left;
-    font-size: 12px;
-    font-weight: 500;
+    padding: 18px 15px;
+    font-size: 11px;
+    font-weight: normal;
     letter-spacing: 0.5px;
+    text-align: left;
     color: #666666;
 }
 
 td {
-    padding: 22px 16px;
+    padding: 22px 15px;
     border-top: 1px solid #dedede;
-    font-size: 14px;
+    font-size: 13px;
     vertical-align: middle;
 }
 
 tbody tr:hover {
     background-color: #fcfaf6;
 }
-
-
 
 .order-placed {
     display: flex;
@@ -191,29 +373,23 @@ tbody tr:hover {
     color: #777777;
 }
 
-
-
 .status {
     display: inline-block;
-    padding: 6px 10px;
+    padding: 6px 9px;
     border-radius: 4px;
-    font-size: 12px;
-    font-weight: 500;
+    font-size: 11px;
     white-space: nowrap;
 }
-
 
 .pending {
     background-color: #f5e8d6;
     color: #92651e;
 }
 
-
 .preparing {
     background-color: #e5eaf4;
     color: #34577b;
 }
-
 
 .ready {
     background-color: #e5eee2;
@@ -225,42 +401,35 @@ tbody tr:hover {
     color: #35634a;
 }
 
-
 .cancelled {
     background-color: #f7e0e0;
     color: #b33c3c;
 }
 
 .btn-update {
-    background-color: transparent;
     border: none;
-    color: #a34c32;
-    font-size: 14px;
-    font-weight: 500;
-    padding: 10px 15px;
-    cursor: pointer;
-    transition: 0.2s;
+    background-color: transparent;
+    color: #ad432b;
+    font-size: 13px;
+    padding: 10px 12px;
+    border-radius: 6px;
 }
 
 .btn-update:hover {
     background-color: #f8ede5;
-    border-radius: 6px;
 }
-
 
 .empty-message {
     text-align: center;
-    padding: 40px;
-    color: #888888;
-    font-size: 15px;
+    padding: 35px;
+    color: #777777;
 }
 
-
 #orderDialog {
-    width: 480px;
+    width: 450px;
     max-width: 90%;
     max-height: 90vh;
-    padding: 30px;
+    padding: 28px;
     margin: auto;
     border: none;
     border-radius: 12px;
@@ -270,28 +439,24 @@ tbody tr:hover {
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
 }
 
-
 #orderDialog::backdrop {
     background-color: rgba(0, 0, 0, 0.45);
 }
 
-
 #dialogTitle {
     font-family: Georgia, serif;
-    font-size: 28px;
+    font-size: 26px;
     font-weight: normal;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
 
-
 .form-group {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
 .form-group label {
     display: block;
-    font-size: 14px;
-    font-weight: bold;
+    font-size: 13px;
     margin-bottom: 8px;
 }
 
@@ -301,102 +466,157 @@ tbody tr:hover {
     padding: 12px;
     border: 1px solid #ccc9bf;
     border-radius: 6px;
-    background-color: white;
-    color: #292923;
     font-size: 14px;
     outline: none;
 }
 
-.form-group input:focus,
-.form-group select:focus {
-    border-color: #a34c32;
-}
-
-
 .form-group input[readonly] {
     background-color: #f5f3ef;
     color: #777777;
-    cursor: default;
 }
 
+.form-group select:focus {
+    border-color: #ad432b;
+}
 
 .form-actions {
     display: flex;
     justify-content: flex-end;
-    align-items: center;
     gap: 12px;
     margin-top: 25px;
 }
-
-
 
 #cancelBtn {
     padding: 12px 20px;
     border: 1px solid #ccc9bf;
     border-radius: 6px;
     background-color: white;
-    color: #555555;
-    font-size: 14px;
-    cursor: pointer;
 }
-
-#cancelBtn:hover {
-    background-color: #eeeeee;
-}
-
-
 
 .btn-primary {
     padding: 12px 20px;
     border: none;
     border-radius: 6px;
-    background-color: #a34c32;
+    background-color: #ad432b;
     color: white;
-    font-size: 14px;
     font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
 }
 
 .btn-primary:hover {
-    background-color: #803923;
+    background-color: #893321;
 }
 
+.footer {
+    background-color: #25291f;
+    color: #e5e3d8;
+    padding: 50px 8%;
+}
 
-@media screen and (max-width: 768px) {
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.3fr 0.8fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.footer-section h2 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: normal;
+    color: white;
+}
+
+.footer-brand {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.footer-section h4 {
+    font-size: 14px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.footer-section p,
+.footer-section a {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.footer-section a:hover {
+    text-decoration: underline;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+@media screen and (max-width: 1100px) {
+
+    .navbar {
+        padding: 18px 25px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media screen and (max-width: 800px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+    }
+
+    .workspace {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        gap: 20px;
+    }
+
+    .sidebar-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-bottom {
+        flex-direction: row;
+        align-items: center;
+    }
 
     .container {
         padding: 20px;
     }
 
-    .header h1 {
-        font-size: 30px;
-    }
-
-    .brand {
-        font-size: 10px;
-    }
-
-    .filter-row {
-        gap: 12px;
-    }
-
-    .filter-group {
-        width: 100%;
-    }
-
-    #orderStatus,
-    #orderDate {
-        width: 100%;
-    }
-
-    th,
-    td {
-        padding: 15px;
-    }
-
-    #orderDialog {
+    .workspace-header {
         padding: 20px;
+        flex-wrap: wrap;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
     }
 
 }
