@@ -5,8 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Romdul Restaurant - Menu Management</title>
+    <title>Menu Management | Romdul Restaurant</title>
 
+    <link rel="stylesheet" href="../../guest/css/guest.css">
     <link rel="stylesheet" href="../css/admin.css">
     <link rel="stylesheet" href="../css/sidebar.css">
     <link rel="stylesheet" href="../css/pages/manu.css">
@@ -14,187 +15,89 @@
 </head>
 
 <body>
-
-    <nav class="navbar">
-
-        <div class="nav-container">
-
-            <a href="../../guest/index.html" class="logo">
-
-                <span class="logo-icon">♧</span>
-
-                <div>
-                    <h2>Romdul Restaurant</h2>
-                    <p>KITCHEN & COMMUNITY</p>
-                </div>
-
-            </a>
-
-            <div class="nav-links">
-
+    <header class="header site-header">
+        <div class="site-inner">
+            <a href="../../guest/index.html" class="logo">Romdul Restaurant</a>
+            <nav class="navigation" aria-label="Restaurant website">
                 <a href="../../guest/index.html">Home</a>
-                <a href="../../guest/pages/menu.html">Our Menu</a>
-                <a href="../../guest/pages/about.html">Our Story</a>
+                <a href="../../guest/pages/menu.html">Menu</a>
                 <a href="../../guest/pages/reservation.html">Reservations</a>
+                <a href="../../guest/pages/about.html">About</a>
                 <a href="../../guest/pages/contact.html">Contact</a>
-
-            </div>
-
-            <div class="nav-actions">
-
-                <a href="../../guest/pages/menu.html#cartDrawer" aria-label="Cart">🛍</a>
-
-                <a href="../index.html" aria-label="Staff workspace">♙</a>
-
-                <a href="../../guest/pages/reservation.html" class="book-btn">
-                    Book a table
-                </a>
-
-            </div>
-
+            </nav>
         </div>
-
-    </nav>
+    </header>
 
     <div class="workspace">
-
         <aside class="sidebar">
+            <nav class="sidebar-links" aria-label="Staff workspace">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="manu_management.html" aria-current="page">Menu Management</a>
+                <a href="orders.html">Orders</a>
+                <a href="reservation.html">Reservations</a>
+                <a href="reports.html">Reports</a>
+            </nav>
 
-            <div>
-
-                <p class="sidebar-title">YOUR RESTAURANT</p>
-
-                <nav class="sidebar-links" aria-label="Admin navigation">
-
-                    <a href="dashboard.html">
-                        <span>▥</span>
-                        Dashboard
-                    </a>
-
-                    <a href="manu_management.html" class="active" aria-current="page">
-                        <span>♧</span>
-                        Menu management
-                    </a>
-
-                    <a href="orders.html">
-                        <span>♙</span>
-                        Orders
-                    </a>
-
-                    <a href="reservation.html">
-                        <span>▦</span>
-                        Reservations
-                    </a>
-
-                    <a href="reports.html">
-                        <span>▥</span>
-                        Reports
-                    </a>
-
-                </nav>
-
-            </div>
-
-            <div class="sidebar-bottom">
-
-                <button id="resetBtn">Reset demo data</button>
-
-                <a href="../../guest/index.html">← Visit website</a>
-
-            </div>
-
+            <button type="button" class="btn-secondary" id="resetBtn">Reset demo data</button>
         </aside>
 
-        <div class="main-content">
-
-            <div class="workspace-header">
+        <main class="main-content">
+            <header class="page-heading">
 
                 <div>
 
-                    <h4>Restaurant workspace</h4>
+                    <h1>Menu Management</h1>
 
-                    <p>Local demo · this browser only</p>
+                    <p class="subtitle">
+                        Fresh ideas, seasonal updates, and the dishes your guests love.
+                    </p>
+
+                </div>
+
+                <button type="button" class="btn-primary" id="addBtn">Add a dish</button>
+
+            </header>
+
+            <section class="search-section">
+
+                <label for="searchInput">Find a dish</label>
+
+                <div class="search-row">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search the menu..."
+                    >
+
+                    <span id="dishCount">0 dishes</span>
 
                 </div>
 
-                <div class="admin-info">
+            </section>
 
-                    <span>Welcome, Admin</span>
+            <div class="table-container" role="region" aria-label="Dishes" tabindex="0">
 
-                    <a href="../../guest/index.html" class="logout-btn">
-                        Exit workspace
-                    </a>
+                <table>
 
-                </div>
+                    <thead>
+
+                        <tr>
+                            <th>DISH</th>
+                            <th>CATEGORY</th>
+                            <th>PRICE</th>
+                            <th>AVAILABILITY</th>
+                            <th>ACTIONS</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="menuTable"></tbody>
+
+                </table>
 
             </div>
-
-            <main class="container">
-
-                <header class="header">
-
-                    <div>
-
-                        <p class="brand">
-                            ROMDUL RESTAURANT WORKSPACE
-                        </p>
-
-                        <h1>Made for your menu.</h1>
-
-                        <p class="subtitle">
-                            Fresh ideas, seasonal updates, and the dishes your guests love.
-                        </p>
-
-                    </div>
-
-                    <button id="addBtn">＋ Add a dish</button>
-
-                </header>
-
-                <section class="search-section">
-
-                    <label for="searchInput">Find a dish</label>
-
-                    <div class="search-row">
-
-                        <input
-                            type="text"
-                            id="searchInput"
-                            placeholder="Search the menu..."
-                        >
-
-                        <span id="dishCount">0 dishes</span>
-
-                    </div>
-
-                </section>
-
-                <div class="table-container">
-
-                    <table>
-
-                        <thead>
-
-                            <tr>
-                                <th>DISH</th>
-                                <th>CATEGORY</th>
-                                <th>PRICE</th>
-                                <th>AVAILABILITY</th>
-                                <th>ACTIONS</th>
-                            </tr>
-
-                        </thead>
-
-                        <tbody id="menuTable"></tbody>
-
-                    </table>
-
-                </div>
-
-            </main>
-
-        </div>
-
+        </main>
     </div>
 
     <dialog id="dishDialog">
@@ -269,7 +172,7 @@
 
             <div class="form-actions">
 
-                <button type="button" id="cancelBtn">
+                <button type="button" class="btn-secondary" id="cancelBtn">
                     Cancel
                 </button>
 
@@ -283,94 +186,9 @@
 
     </dialog>
 
-    <!-- <footer class="footer">
-
-        <div class="footer-content">
-
-            <div class="footer-section">
-
-                <div class="logo footer-logo">
-
-                    <span class="logo-icon">♧</span>
-
-                    <div>
-
-                        <h2>Romdul Restaurant</h2>
-
-                        <p>KITCHEN & COMMUNITY</p>
-
-                    </div>
-
-                </div>
-
-                <p>
-                    Seasonal ingredients. Honest cooking.
-                    A little something to bring us together.
-                </p>
-
-                <div class="social-links">
-
-                    <a href="https://www.instagram.com/">
-                        Instagram ↗
-                    </a>
-
-                    <a href="https://www.facebook.com/">
-                        Facebook ↗
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="footer-section">
-
-                <h4>Make yourself at home</h4>
-
-                <a href="../../guest/pages/menu.html">Our menu</a>
-
-                <a href="../../guest/pages/about.html">Our story</a>
-
-                <a href="../../guest/pages/reservation.html">Book a table</a>
-
-                <a href="../index.html">Staff workspace</a>
-
-            </div>
-
-            <div class="footer-section">
-
-                <h4>Come on over</h4>
-
-                <p>
-                    124 Olive Street, West Village
-                    New York, NY 10014
-                </p>
-
-                <p>(212) 555-0148</p>
-
-                <p>hello@romdulrestaurant.example</p>
-
-            </div>
-
-            <div class="footer-section">
-
-                <h4>There's always a seat for you</h4>
-
-                <p>Monday – Thursday 11 am – 9 pm</p>
-
-                <p>Friday – Saturday 11 am – 10 pm</p>
-
-                <p>Sunday 11 am – 8 pm</p>
-
-                <p>
-                    Walk-ins welcome. Good times guaranteed.
-                </p>
-
-            </div>
-
-        </div>
-
-    </footer> -->
+    <footer class="footer site-footer">
+        <p>&copy; 1995 Romdul Restaurant. All rights reserved.</p>
+    </footer>
 
 </body>
-
 </html>
