@@ -165,15 +165,32 @@ addToCartBtn.addEventListener("click", () => {
 
 updateCartCount();
 
-basketButton.addEventListener("click", () => {
+function openCart() {
     displayCartItems();
     cartDrawer.classList.add("active");
     cartOverlay.classList.add("active");
-});
+}
+
+function syncLinkedCart() {
+    if (window.location.hash === "#cartDrawer") {
+        openCart();
+    } else {
+        closeCart();
+    }
+}
+
+basketButton.addEventListener("click", openCart);
+window.addEventListener("hashchange", syncLinkedCart);
+syncLinkedCart();
 
 function closeCart() {
     cartDrawer.classList.remove("active");
     cartOverlay.classList.remove("active");
+    if (window.location.hash === "#cartDrawer") {
+        const url = new URL(window.location.href);
+        url.hash = "";
+        window.history.replaceState(window.history.state, "", url);
+    }
 }
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
