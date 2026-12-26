@@ -1,3 +1,8 @@
+html,
+body {
+    width: 100%;
+    margin: 0;
+}
 .checkout-page {
     max-width: 1200px;
     margin: 0 auto;
@@ -176,4 +181,21 @@
     position: sticky;
     top: 25px;
     align-self: start;
+}
+
+
+.footer {
+    width: 100%;
+    background-color: #123f30;
+    color: #ffffff;
+    padding: 20px;
+    text-align: left;
+    margin-top: 60px;
+}
+
+.footer p {
+    max-width: 1200px;
+    margin: 0 auto;
+    font-size: 0.95rem;
+    line-height: 1.5;
 }

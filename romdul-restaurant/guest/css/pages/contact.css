@@ -1,3 +1,8 @@
+html,
+body {
+    width: 100%;
+    margin: 0;
+}
 .contact-intro {
     text-align: center;
     padding: 60px 20px;
@@ -155,4 +160,20 @@
     #restaurantMap {
         min-height: 250px;
     }
+}
+
+.footer {
+    width: 100%;
+    background-color: #123f30;
+    color: #ffffff;
+    padding: 20px;
+    text-align: left;
+    margin-top: 60px;
+}
+
+.footer p {
+    max-width: 1200px;
+    margin: 0 auto;
+    font-size: 0.95rem;
+    line-height: 1.5;
 }

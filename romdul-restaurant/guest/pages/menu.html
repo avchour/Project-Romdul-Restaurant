@@ -22,7 +22,8 @@
                 <a href="contact.html">Contact</a>
             </nav>
             <button class="basket-button" id="basketButton" aria-label="Open shopping cart">
-                🛒
+                <div id="basketButton">
+                    🛒</div>
                 <span id="cartCount">0</span>
             </button>
         </header>
@@ -69,33 +70,32 @@
                 </div>
             </section>
         </main>
-
-        <footer>
-            <p>&copy; 1995 Romdul Restaurant, All rights reserved.</p>
-        </footer>
-
-        <!-- Cart Drawer -->
+        
         <div class="cart-overlay" id="cartOverlay"></div>
-
+        
         <aside class="cart-drawer" id="cartDrawer">
             <div class="cart-header">
                 <h2>Your Cart</h2>
                 <button id="closeCartBtn" aria-label="Close cart">&times;</button>
             </div>
-
+            
             <div class="cart-items" id="cartItems">
-                <!-- Cart items will appear here -->
             </div>
-
+            
             <div class="cart-footer">
                 <div class="cart-total">
                     <span>Subtotal</span>
                     <span id="cartSubtotal">$0.00</span>
                 </div>
-
+                
                 <button id="checkoutBtn" disabled>Checkout</button>
             </div>
         </aside>
-
+        
+            <footer class="footer">
+                <p>&copy; 1995 Romdul Restaurant. All rights reserved.</p>
+            </footer>
+        
     </body>
-</html>
+    </html>
+    

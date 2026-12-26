@@ -1,13 +1,40 @@
+.header {
+    display: flex;
+    align-items: center;
+}
+html,
+body {
+    width: 100%;
+    margin: 0;
+}
+
+main {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+
 .menu-carousel {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 20px;
     width: 100%;
-    max-width :1200px;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
     margin: 0 auto;
-}
+    margin-bottom: 40px;
 
+}
+.menu-intro{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    margin:15px;
+}
 .carousel-viewport {
     flex: 1;
     min-width: 0;
@@ -199,9 +226,16 @@
 }
 
 .basket-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    margin: 50px;
+    margin-left: auto; 
     position: relative;
-    border: none;
-    background: transparent;
+    border: 30px black;
+    border-radius: 30px;
+    background-color: #103F30;
     font-size: 1.5rem;
     cursor: pointer;
 }
@@ -209,12 +243,12 @@
 #cartCount {
     position: absolute;
     top: -8px;
-    right: -10px;
+    right: -2px;
     min-width: 18px;
     height: 18px;
-    padding: 0 4px;
+    padding: 6 0px;
     border-radius: 50%;
-    background-color: #b9975b;
+    background-color: #e2a95d;
     color: white;
     font-size: 0.7rem;
     display: flex;
@@ -364,4 +398,20 @@
 
 .remove-btn:hover {
     text-decoration: underline;
+}
+
+.footer {
+    width: 100%;
+    background-color: #123f30;
+    color: #ffffff;
+    padding: 20px;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.footer p {
+    max-width: 1200px;
+    margin: 0 auto;
+    font-size: 0.95rem;
+    line-height: 1.5;
 }

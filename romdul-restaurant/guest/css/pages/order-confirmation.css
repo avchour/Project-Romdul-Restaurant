@@ -1,6 +1,12 @@
+html,
+body {
+    width: 100%;
+    margin: 0;
+}
 .confirmation-page {
     max-width: 1000px;
     margin: 0 auto;
+    margin-bottom: 40px;
     padding: 50px 24px;
 }
 
@@ -176,4 +182,20 @@
     .confirmation-success h1 {
         font-size: 1.6rem;
     }
+}
+
+.footer {
+    width: 100%;
+    background-color: #123f30;
+    color: #ffffff;
+    padding: 20px;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.footer p {
+    max-width: 1200px;
+    margin: 0 auto;
+    font-size: 0.95rem;
+    line-height: 1.5;
 }
