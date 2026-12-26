@@ -368,10 +368,16 @@ tbody tr:hover {
         background-color: white;
     }
 
+    .workspace {
+        display: block;
+        min-height: 0;
+    }
+
     .container {
         padding: 0;
     }
 
+    .sidebar,
     .header-actions,
     .filter-section {
         display: none;

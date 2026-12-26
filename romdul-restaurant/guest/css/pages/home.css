@@ -1,0 +1,28 @@
+body {
+    margin: 0;
+    background: #faf5ed;
+    color: #292923;
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 8vw, 6rem) 1.5rem;
+}
+
+h1 {
+    margin: 0;
+    font: 400 clamp(2rem, 6vw, 4rem) / 1.15 Georgia, serif;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1.5rem;
+}
+
+a {
+    color: #893321;
+}

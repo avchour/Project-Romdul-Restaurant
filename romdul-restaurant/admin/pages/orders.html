@@ -7,15 +7,15 @@
 
     <title>Romdul Restaurant - Orders</title>
 
-    <link rel="stylesheet" href="order.css">
-    <script src="order.js" defer></script>
+    <link rel="stylesheet" href="../css/pages/orders.css">
+    <script src="../js/orders.js" defer></script>
 </head>
 
 <body>
 
     <nav class="navbar">
 
-        <a href="index.html" class="logo">
+        <a href="../../guest/index.html" class="logo">
 
             <span class="logo-icon">♧</span>
 
@@ -28,21 +28,21 @@
 
         <div class="nav-links">
 
-            <a href="index.html">Home</a>
-            <a href="menu.html">Our Menu</a>
-            <a href="story.html">Our Story</a>
-            <a href="reservation.html">Reservations</a>
-            <a href="contact.html">Contact</a>
+            <a href="../../guest/index.html">Home</a>
+            <a href="../../guest/pages/menu.html">Our Menu</a>
+            <a href="../../guest/pages/about.html">Our Story</a>
+            <a href="../../guest/pages/reservation.html">Reservations</a>
+            <a href="../../guest/pages/contact.html">Contact</a>
 
         </div>
 
         <div class="nav-actions">
 
-            <a href="cart.html">🛍</a>
+            <a href="../../guest/pages/menu.html#cartDrawer" aria-label="Cart">🛍</a>
 
-            <a href="login.html">♙</a>
+            <a href="../index.html" aria-label="Staff workspace">♙</a>
 
-            <a href="reservation.html" class="book-btn">
+            <a href="../../guest/pages/reservation.html" class="book-btn">
                 Book a table
             </a>
 
@@ -58,7 +58,7 @@
 
                 <p class="sidebar-title">YOUR RESTAURANT</p>
 
-                <div class="sidebar-links">
+                <nav class="sidebar-links" aria-label="Admin navigation">
 
                     <a href="dashboard.html">
                         <span>▥</span>
@@ -70,22 +70,22 @@
                         Menu management
                     </a>
 
-                    <a href="order.html" class="active">
+                    <a href="orders.html" class="active" aria-current="page">
                         <span>♙</span>
                         Orders
                     </a>
 
-                    <a href="reservation_management.html">
+                    <a href="reservation.html">
                         <span>▦</span>
                         Reservations
                     </a>
 
-                    <a href="report.html">
+                    <a href="reports.html">
                         <span>▥</span>
                         Reports
                     </a>
 
-                </div>
+                </nav>
 
             </div>
 
@@ -93,7 +93,7 @@
 
                 <button id="resetBtn">Reset demo data</button>
 
-                <a href="index.html">← Visit website</a>
+                <a href="../../guest/index.html">← Visit website</a>
 
             </div>
 
@@ -115,8 +115,8 @@
 
                     <span>Welcome, Admin</span>
 
-                    <a href="login.html" class="logout-btn">
-                        Log out
+                    <a href="../../guest/index.html" class="logout-btn">
+                        Exit workspace
                     </a>
 
                 </div>
@@ -293,7 +293,7 @@
         </form>
 
     </dialog>
-
+<!-- 
     <footer class="footer">
 
         <div class="footer-content">
@@ -329,13 +329,13 @@
 
                 <h4>Make yourself at home</h4>
 
-                <a href="menu.html">Our menu</a>
+                <a href="../../guest/pages/menu.html">Our menu</a>
 
-                <a href="story.html">Our story</a>
+                <a href="../../guest/pages/about.html">Our story</a>
 
-                <a href="reservation.html">Book a table</a>
+                <a href="../../guest/pages/reservation.html">Book a table</a>
 
-                <a href="login.html">Staff sign in</a>
+                <a href="../index.html">Staff workspace</a>
 
             </div>
 
@@ -372,7 +372,7 @@
 
         </div>
 
-    </footer>
+    </footer> -->
 
 </body>
 
