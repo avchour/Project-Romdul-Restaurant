@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Romdul Restaurant - Report Management</title>
+
+    <link rel="stylesheet" href="../css/pages/report.css">
+    <script src="report.js" defer></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="header">
+
+            <div>
+                <p class="brand">ROMDUL RESTAURANT WORKSPACE</p>
+
+                <h1>A little food for thought.</h1>
+
+                <p class="subtitle">
+                    The numbers behind the good times.
+                </p>
+            </div>
+
+            <div class="header-actions">
+
+                <button id="printBtn">Print report</button>
+
+                <button id="exportBtn">Export CSV</button>
+
+            </div>
+
+        </header>
+
+        <section class="filter-section">
+
+            <label for="reportPeriod">Report period</label>
+
+            <select id="reportPeriod">
+
+                <option value="7">Last 7 days</option>
+                <option value="30">Last 30 days</option>
+                <option value="90">Last 90 days</option>
+                <option value="all">All time</option>
+
+            </select>
+
+        </section>
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+
+                <p class="card-label">Total revenue</p>
+
+                <h2 id="totalRevenue">$0.00</h2>
+
+                <p class="card-description">
+                    Completed orders, including tax
+                </p>
+
+            </div>
+
+            <div class="summary-card">
+
+                <p class="card-label">Orders placed</p>
+
+                <h2 id="totalOrders">0</h2>
+
+                <p class="card-description">
+                    All statuses in selected period
+                </p>
+
+            </div>
+
+            <div class="summary-card">
+
+                <p class="card-label">Average order</p>
+
+                <h2 id="averageOrder">$0.00</h2>
+
+                <p class="card-description">
+                    Completed orders only
+                </p>
+
+            </div>
+
+            <div class="summary-card">
+
+                <p class="card-label">Dishes enjoyed</p>
+
+                <h2 id="totalDishes">0</h2>
+
+                <p class="card-description">
+                    Units on completed orders
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="report-grid">
+
+            <div class="report-card">
+
+                <div class="card-header">
+
+                    <h2>Best-loved dishes</h2>
+
+                    <span>Completed orders</span>
+
+                </div>
+
+                <div class="card-body" id="bestDishes"></div>
+
+            </div>
+
+            <div class="report-card">
+
+                <div class="card-header">
+
+                    <h2>Orders by status</h2>
+
+                </div>
+
+                <div class="card-body" id="statusReport"></div>
+
+            </div>
+
+        </section>
+
+        <section class="report-card sales-card">
+
+            <div class="card-header">
+
+                <h2>Sales by day</h2>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>DATE</th>
+                            <th>ORDERS PLACED</th>
+                            <th>COMPLETED REVENUE</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="salesTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
