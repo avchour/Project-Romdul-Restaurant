@@ -1,4 +1,14 @@
 .header {
+    display: flex;
+    align-items: center;
+}
+html,
+body {
+    width: 100%;
+    margin: 0;
+}
+
+.header {
     width: 100%;
     min-height: 80px;
     padding: 0 40px;
@@ -46,4 +56,21 @@
         flex-wrap: wrap;
         justify-content: center;
     }
+}
+.footer {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #103F30;
+    color: #ffffff;
+    padding: 25px 40px;
+    margin-top: 30px;
+    text-align: left;
+}
+
+.footer p {
+    max-width: 1200px;
+    margin: 0 auto;
+    color: #ffffff;
+    font-size: 0.95rem;
+    line-height: 1.5;
 }

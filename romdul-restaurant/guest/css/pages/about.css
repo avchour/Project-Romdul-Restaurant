@@ -1,0 +1,346 @@
+
+/* =================================
+   ABOUT US PAGE
+================================= */
+
+.about-page {
+    width: 100%;
+    overflow: hidden;
+    color: #333;
+}
+
+.section-label {
+    display: inline-block;
+    color: #B9975B;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    color: #103F30;
+    font-size: 2.3rem;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: #777;
+    line-height: 1.7;
+}
+
+
+/* =================================
+   SECTION 1: RESTAURANT FOUNDING
+================================= */
+
+.founding-section {
+    padding: 100px 24px;
+    background-color: #F8F6F0;
+    text-align: center;
+}
+
+.founding-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.founding-content h1 {
+    color: #103F30;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.founding-content h1 span {
+    display: block;
+    color: #B9975B;
+}
+
+.founding-content p {
+    max-width: 760px;
+    margin: 0 auto;
+    color: #666;
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+
+/* =================================
+   SECTION 2: FOUNDER
+================================= */
+
+.founder-section {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 65px;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 100px 30px;
+}
+
+.founder-image {
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #eee;
+}
+
+.founder-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.founder-content h2 {
+    color: #103F30;
+    font-size: 2.3rem;
+    margin-bottom: 25px;
+}
+
+.founder-content h3 {
+    color: #103F30;
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.founder-position {
+    display: block;
+    color: #B9975B;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.founder-content p {
+    color: #666;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.founder-content blockquote {
+    padding: 18px 22px;
+    border-left: 4px solid #B9975B;
+    background-color: #F8F6F0;
+    color: #555;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.founder-signature {
+    display: block;
+    margin-top: 18px;
+    color: #103F30;
+    font-weight: 700;
+}
+
+
+/* =================================
+   SECTION 3: FOOD SIGNATURE
+================================= */
+
+.signature-section {
+    padding: 90px 30px;
+    background-color: #F8F6F0;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.food-card {
+    overflow: hidden;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.food-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.food-card img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.food-card-content {
+    padding: 18px;
+}
+
+.food-card-content h3 {
+    color: #103F30;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+}
+
+.food-card-content p {
+    color: #777;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+
+/* =================================
+   SECTION 4: CORE VALUES
+================================= */
+
+.values-section {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 50px;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 100px 30px;
+    position: relative;
+}
+
+.values-content {
+    position: relative;
+    z-index: 2;
+}
+
+.values-content h2 {
+    color: #103F30;
+    font-size: 2.3rem;
+    margin-bottom: 15px;
+}
+
+.values-content > p {
+    color: #777;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.value-card {
+    padding: 20px;
+    border-left: 3px solid #B9975B;
+    background-color: #F8F6F0;
+}
+
+.value-icon {
+    color: #B9975B;
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.value-card h3 {
+    color: #103F30;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.value-card p {
+    color: #777;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* LOGO PLACEHOLDER */
+
+.values-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 350px;
+    color: #103F30;
+    opacity: 0.12;
+    font-size: 3rem;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1000px) {
+    .signature-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .founder-section {
+        gap: 35px;
+    }
+}
+
+@media (max-width: 768px) {
+    .founding-section {
+        padding: 70px 22px;
+    }
+
+    .founder-section {
+        grid-template-columns: 1fr;
+        padding: 65px 22px;
+    }
+
+    .founder-image {
+        height: 420px;
+        max-width: 450px;
+        margin: 0 auto;
+    }
+
+    .signature-section {
+        padding: 65px 20px;
+    }
+
+    .signature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .values-section {
+        grid-template-columns: 1fr;
+        padding: 65px 22px;
+    }
+
+    .values-logo {
+        min-height: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .founding-content h1 {
+        font-size: 2rem;
+    }
+
+    .founder-content h2,
+    .values-content h2 {
+        font-size: 1.9rem;
+    }
+
+    .signature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .food-card img {
+        height: 220px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+}
