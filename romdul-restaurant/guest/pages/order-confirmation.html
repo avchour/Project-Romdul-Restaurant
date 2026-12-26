@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation | Romdul Restaurant</title>
+
+    <link rel="stylesheet" href="../../shared/css/reset.css">
+    <link rel="stylesheet" href="../../shared/css/variables.css">
+    <link rel="stylesheet" href="../css/guest.css">
+    <link rel="stylesheet" href="../css/pages/order-confirmation.css">
+
+    <script type="module" src="../js/order-confirmation.js"></script>
+</head>
+
+<body>
+    <header class="header">
+        <a href="../index.html" class="logo">Romdul Restaurant</a>
+
+        <nav class="navigation">
+            <a href="../index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main class="confirmation-page">
+
+        <section class="confirmation-success">
+            <div class="success-icon">✓</div>
+
+            <h1>Thank You for Your Order!</h1>
+
+            <p>
+                Your order has been successfully placed.
+                We appreciate your support.
+            </p>
+
+            <div class="order-reference">
+                <span>Order ID</span>
+                <strong id="orderID">Loading...</strong>
+            </div>
+
+            <div class="order-status">
+                <span>Order Status:</span>
+                <strong id="orderStatus">Pending</strong>
+            </div>
+        </section>
+
+        <section class="confirmation-details">
+
+            <div class="customer-order-details">
+                <h2>Delivery Information</h2>
+
+                <p>Name: <span id="customerName">-</span></p>
+                <p>Phone: <span id="customerPhone">-</span></p>
+                <p>Address: <span id="customerAddress">-</span></p>
+                <p>Payment: <span id="paymentMethod">-</span></p>
+            </div>
+
+            <div class="confirmed-order-summary">
+                <h2>Order Summary</h2>
+
+                <div id="confirmedOrderItems">
+                </div>
+
+                <div class="confirmation-totals">
+                    <div>
+                        <span>Subtotal</span>
+                        <span id="confirmedSubtotal">$0.00</span>
+                    </div>
+
+                    <div>
+                        <span>Delivery Fee</span>
+                        <span id="confirmedDelivery">$0.00</span>
+                    </div>
+
+                    <div class="confirmation-total">
+                        <strong>Total</strong>
+                        <strong id="confirmedTotal">$0.00</strong>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="confirmation-actions">
+            <a href="../index.html" class="home-button">
+                Back to Home
+            </a>
+
+            <a href="menu.html" class="menu-button">
+                Continue Shopping
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Romdul Restaurant. All rights reserved.</p>
+    </footer>
+</body>
+</html>
