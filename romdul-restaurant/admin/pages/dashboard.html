@@ -5,8 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Romdul Restaurant - Dashboard</title>
+    <title>Dashboard | Romdul Restaurant</title>
 
+    <link rel="stylesheet" href="../../guest/css/guest.css">
     <link rel="stylesheet" href="../css/admin.css">
     <link rel="stylesheet" href="../css/sidebar.css">
     <link rel="stylesheet" href="../css/pages/dashboard.css">
@@ -14,328 +15,221 @@
 </head>
 
 <body>
-
-    <nav class="navbar">
-
-        <div class="nav-container">
-
-            <a href="../../guest/index.html" class="logo">
-
-                <span class="logo-icon">♧</span>
-
-                <div>
-                    <h2>Romdul Restaurant</h2>
-                    <p>KITCHEN & COMMUNITY</p>
-                </div>
-
-            </a>
-
-            <div class="nav-links">
-
+    <header class="header site-header">
+        <div class="site-inner">
+            <a href="../../guest/index.html" class="logo">Romdul Restaurant</a>
+            <nav class="navigation" aria-label="Restaurant website">
                 <a href="../../guest/index.html">Home</a>
-                <a href="../../guest/pages/menu.html">Our Menu</a>
-                <a href="../../guest/pages/about.html">Our Story</a>
+                <a href="../../guest/pages/menu.html">Menu</a>
                 <a href="../../guest/pages/reservation.html">Reservations</a>
+                <a href="../../guest/pages/about.html">About</a>
                 <a href="../../guest/pages/contact.html">Contact</a>
-
-            </div>
-
-            <div class="nav-actions">
-
-                <a href="../../guest/pages/menu.html#cartDrawer" aria-label="Cart">🛍</a>
-
-                <a href="../index.html" aria-label="Staff workspace">♙</a>
-
-                <a href="../../guest/pages/reservation.html" class="book-btn">
-                    Book a table
-                </a>
-
-            </div>
-
+            </nav>
         </div>
-
-    </nav>
+    </header>
 
     <div class="workspace">
-
         <aside class="sidebar">
+            <nav class="sidebar-links" aria-label="Staff workspace">
+                <a href="dashboard.html" aria-current="page">Dashboard</a>
+                <a href="manu_management.html">Menu Management</a>
+                <a href="orders.html">Orders</a>
+                <a href="reservation.html">Reservations</a>
+                <a href="reports.html">Reports</a>
+            </nav>
 
-            <div>
-
-                <p class="sidebar-title">
-                    YOUR RESTAURANT
-                </p>
-
-                <nav class="sidebar-links" aria-label="Admin navigation">
-
-                    <a href="dashboard.html" class="active" aria-current="page">
-                        <span>▥</span>
-                        Dashboard
-                    </a>
-
-                    <a href="manu_management.html">
-                        <span>♧</span>
-                        Menu management
-                    </a>
-
-                    <a href="orders.html">
-                        <span>♙</span>
-                        Orders
-                    </a>
-
-                    <a href="reservation.html">
-                        <span>▦</span>
-                        Reservations
-                    </a>
-
-                    <a href="reports.html">
-                        <span>▥</span>
-                        Reports
-                    </a>
-
-                </nav>
-
-            </div>
-
-            <div class="sidebar-bottom">
-
-                <button id="resetBtn">
-                    Reset demo data
-                </button>
-
-                <a href="../../guest/index.html">
-                    ← Visit website
-                </a>
-
-            </div>
-
+            <button type="button" class="btn-secondary" id="resetBtn">Reset demo data</button>
         </aside>
 
-        <div class="main-content">
-
-            <div class="workspace-header">
-
+        <main class="main-content">
+            <header class="page-heading">
                 <div>
+                    <h1>Dashboard</h1>
+                    <p class="subtitle">Here's what's happening in your kitchen today.</p>
+                </div>
+            </header>
 
-                    <h4>Restaurant workspace</h4>
+            <section class="summary-grid">
 
-                    <p>Local demo · this browser only</p>
+                <div class="summary-card">
+
+                    <div class="card-top">
+
+                        <p>Total orders</p>
+
+                        <span class="card-icon" aria-hidden="true"></span>
+
+                    </div>
+
+                    <h2 id="totalOrders">0</h2>
+
+                    <p class="card-description">
+                        All orders in this browser
+                    </p>
 
                 </div>
 
-                <div class="admin-info">
+                <div class="summary-card">
 
-                    <span>Welcome, Admin</span>
+                    <div class="card-top">
 
-                    <a href="../../guest/index.html" class="logout-btn">
-                        Exit workspace
-                    </a>
+                        <p>Today's orders</p>
+
+                        <span class="card-icon" aria-hidden="true"></span>
+
+                    </div>
+
+                    <h2 id="todayOrders">0</h2>
+
+                    <p class="card-description">
+                        Since midnight, local time
+                    </p>
 
                 </div>
 
-            </div>
+                <div class="summary-card">
 
-            <main class="container">
+                    <div class="card-top">
 
-                <header class="header">
+                        <p>Total revenue</p>
 
-                    <p class="brand">
-                        ROMDUL RESTAURANT WORKSPACE
+                        <span class="card-icon" aria-hidden="true"></span>
+
+                    </div>
+
+                    <h2 id="totalRevenue">$0.00</h2>
+
+                    <p class="card-description">
+                        Completed orders only
                     </p>
 
-                    <h1>A good day to make good food.</h1>
+                </div>
 
-                    <p class="subtitle">
-                        Here's what's happening in your kitchen today.
+                <div class="summary-card">
+
+                    <div class="card-top">
+
+                        <p>Pending reservations</p>
+
+                        <span class="card-icon" aria-hidden="true"></span>
+
+                    </div>
+
+                    <h2 id="pendingReservations">0</h2>
+
+                    <p class="card-description">
+                        Waiting for a warm welcome
                     </p>
 
-                </header>
+                </div>
 
-                <section class="summary-grid">
+            </section>
 
-                    <div class="summary-card">
+            <section class="dashboard-grid">
 
-                        <div class="card-top">
-
-                            <p>Total orders</p>
-
-                            <span class="card-icon">♙</span>
-
-                        </div>
-
-                        <h2 id="totalOrders">0</h2>
-
-                        <p class="card-description">
-                            All orders in this browser
-                        </p>
-
-                    </div>
-
-                    <div class="summary-card">
-
-                        <div class="card-top">
-
-                            <p>Today's orders</p>
-
-                            <span class="card-icon">◷</span>
-
-                        </div>
-
-                        <h2 id="todayOrders">0</h2>
-
-                        <p class="card-description">
-                            Since midnight, local time
-                        </p>
-
-                    </div>
-
-                    <div class="summary-card">
-
-                        <div class="card-top">
-
-                            <p>Total revenue</p>
-
-                            <span class="card-icon">▥</span>
-
-                        </div>
-
-                        <h2 id="totalRevenue">$0.00</h2>
-
-                        <p class="card-description">
-                            Completed orders only
-                        </p>
-
-                    </div>
-
-                    <div class="summary-card">
-
-                        <div class="card-top">
-
-                            <p>Pending reservations</p>
-
-                            <span class="card-icon">▦</span>
-
-                        </div>
-
-                        <h2 id="pendingReservations">0</h2>
-
-                        <p class="card-description">
-                            Waiting for a warm welcome
-                        </p>
-
-                    </div>
-
-                </section>
-
-                <section class="dashboard-grid">
-
-                    <div class="dashboard-card">
-
-                        <div class="card-header">
-
-                            <h2>A week of good food</h2>
-
-                            <span>Completed sales ($)</span>
-
-                        </div>
-
-                        <div class="chart-container">
-
-                            <div class="chart-axis">
-
-                                <span id="maxValue">0</span>
-
-                                <span id="middleValue">0</span>
-
-                                <span>0</span>
-
-                            </div>
-
-                            <div class="chart-content">
-
-                                <div class="chart-lines">
-
-                                    <div></div>
-                                    <div></div>
-                                    <div></div>
-
-                                </div>
-
-                                <div id="salesChart"></div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <div class="dashboard-card">
-
-                        <div class="card-header">
-
-                            <h2>Upcoming tables</h2>
-
-                            <a href="reservation.html">
-                                View all →
-                            </a>
-
-                        </div>
-
-                        <div id="upcomingReservations"></div>
-
-                    </div>
-
-                </section>
-
-                <section class="dashboard-card recent-orders">
+                <div class="dashboard-card">
 
                     <div class="card-header">
 
-                        <h2>Fresh from the order book</h2>
+                        <h2>A week of good food</h2>
 
-                        <a href="orders.html">
-                            All orders →
+                        <span>Completed sales ($)</span>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <div class="chart-axis">
+
+                            <span id="maxValue">0</span>
+
+                            <span id="middleValue">0</span>
+
+                            <span>0</span>
+
+                        </div>
+
+                        <div class="chart-content">
+
+                            <div class="chart-lines">
+
+                                <div></div>
+                                <div></div>
+                                <div></div>
+
+                            </div>
+
+                            <div id="salesChart"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <h2>Upcoming tables</h2>
+
+                        <a href="reservation.html">
+                            View all →
                         </a>
 
                     </div>
 
-                    <div class="table-container">
-
-                        <table>
-
-                            <thead>
-
-                                <tr>
-                                    <th>ORDER</th>
-                                    <th>GUEST</th>
-                                    <th>TYPE</th>
-                                    <th>TOTAL</th>
-                                    <th>STATUS</th>
-                                    <th>DETAILS</th>
-                                </tr>
-
-                            </thead>
-
-                            <tbody id="recentOrderTable"></tbody>
-
-                        </table>
-
-                    </div>
-
-                </section>
-
-                <div class="notice">
-
-                    A little heads-up: this is a front-end demo.
-                    Data is shared between pages in this browser only;
-                    staff access is not secure.
+                    <div id="upcomingReservations"></div>
 
                 </div>
 
-            </main>
+            </section>
 
-        </div>
+            <section class="dashboard-card recent-orders">
 
+                <div class="card-header">
+
+                    <h2>Fresh from the order book</h2>
+
+                    <a href="orders.html">
+                        All orders →
+                    </a>
+
+                </div>
+
+                <div class="table-container" role="region" aria-label="Recent orders" tabindex="0">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>ORDER</th>
+                                <th>GUEST</th>
+                                <th>TYPE</th>
+                                <th>TOTAL</th>
+                                <th>STATUS</th>
+                                <th>DETAILS</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="recentOrderTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <div class="notice">
+
+                A little heads-up: this is a front-end demo.
+                Data is shared between pages in this browser only;
+                staff access is not secure.
+
+            </div>
+        </main>
     </div>
 
     <dialog id="orderDialog">
@@ -346,108 +240,15 @@
 
         <div class="dialog-actions">
 
-            <button id="closeBtn">Close</button>
+            <button type="button" class="btn-primary" id="closeBtn">Close</button>
 
         </div>
 
     </dialog>
 
-    <!-- <footer class="footer">
-
-        <div class="footer-content">
-
-            <div class="footer-section">
-
-                <div class="logo footer-logo">
-
-                    <span class="logo-icon">♧</span>
-
-                    <div>
-
-                        <h2>Romdul Restaurant</h2>
-
-                        <p>KITCHEN & COMMUNITY</p>
-
-                    </div>
-
-                </div>
-
-                <p>
-                    Seasonal ingredients. Honest cooking.
-                    A little something to bring us together.
-                </p>
-
-                <div class="social-links">
-
-                    <a href="https://www.instagram.com/">
-                        Instagram ↗
-                    </a>
-
-                    <a href="https://www.facebook.com/">
-                        Facebook ↗
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="footer-section">
-
-                <h4>Make yourself at home</h4>
-
-                <a href="../../guest/pages/menu.html">Our menu</a>
-
-                <a href="../../guest/pages/about.html">Our story</a>
-
-                <a href="../../guest/pages/reservation.html">Book a table</a>
-
-                <a href="../index.html">Staff workspace</a>
-
-            </div>
-
-            <div class="footer-section">
-
-                <h4>Come on over</h4>
-
-                <p>
-                    124 Olive Street, West Village
-                    New York, NY 10014
-                </p>
-
-                <p>(212) 555-0148</p>
-
-                <p>hello@romdulrestaurant.example</p>
-
-            </div>
-
-            <div class="footer-section">
-
-                <h4>There's always a seat for you</h4>
-
-                <p>Monday – Thursday 11 am – 9 pm</p>
-
-                <p>Friday – Saturday 11 am – 10 pm</p>
-
-                <p>Sunday 11 am – 8 pm</p>
-
-                <p>
-                    Walk-ins welcome. Good times guaranteed.
-                </p>
-
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-
-            <p>© 1995 Romdul Restaurant. Crafted with care.</p>
-
-            <p>A local-browser demo · No real payments or bookings</p>
-
-        </div>
-
-    </footer> -->
+    <footer class="footer site-footer">
+        <p>&copy; 1995 Romdul Restaurant. All rights reserved.</p>
+    </footer>
 
 </body>
-
 </html>

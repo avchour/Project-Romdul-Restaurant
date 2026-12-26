@@ -4,66 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reservations | Romdul Restaurant</title>
+    <link rel="stylesheet" href="../../guest/css/guest.css">
+    <link rel="stylesheet" href="../css/admin.css">
     <link rel="stylesheet" href="../css/sidebar.css">
-    <link rel="stylesheet" href="../css/pages/report.css">
 </head>
+
 <body>
+    <header class="header site-header">
+        <div class="site-inner">
+            <a href="../../guest/index.html" class="logo">Romdul Restaurant</a>
+            <nav class="navigation" aria-label="Restaurant website">
+                <a href="../../guest/index.html">Home</a>
+                <a href="../../guest/pages/menu.html">Menu</a>
+                <a href="../../guest/pages/reservation.html">Reservations</a>
+                <a href="../../guest/pages/about.html">About</a>
+                <a href="../../guest/pages/contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
     <div class="workspace">
         <aside class="sidebar">
-
-            <div>
-
-                <p class="sidebar-title">
-                    YOUR RESTAURANT
-                </p>
-
-                <nav class="sidebar-links" aria-label="Admin navigation">
-
-                    <a href="dashboard.html">
-                        <span></span>
-                        Dashboard
-                    </a>
-
-                    <a href="manu_management.html">
-                        <span></span>
-                        Menu management
-                    </a>
-
-                    <a href="orders.html">
-                        <span></span>
-                        Orders
-                    </a>
-
-                    <a href="reservation.html" class="active" aria-current="page">
-                        <span></span>
-                        Reservations
-                    </a>
-
-                    <a href="reports.html">
-                        <span></span>
-                        Reports
-                    </a>
-
-                </nav>
-
-            </div>
-
-            <div class="sidebar-bottom">
-
-                <a href="../../guest/index.html">
-                    ← Visit website
-                </a>
-
-            </div>
-
+            <nav class="sidebar-links" aria-label="Staff workspace">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="manu_management.html">Menu Management</a>
+                <a href="orders.html">Orders</a>
+                <a href="reservation.html" aria-current="page">Reservations</a>
+                <a href="reports.html">Reports</a>
+            </nav>
         </aside>
 
-        <main class="container main-content">
-            <header class="header">
+        <main class="main-content">
+            <header class="page-heading">
                 <h1>Reservations</h1>
             </header>
-            <p>Reservation management is coming soon.</p>
+            <section class="empty-panel">
+                <p>Reservation management is coming soon.</p>
+            </section>
         </main>
     </div>
+
+    <footer class="footer site-footer">
+        <p>&copy; 1995 Romdul Restaurant. All rights reserved.</p>
+    </footer>
+
 </body>
 </html>
