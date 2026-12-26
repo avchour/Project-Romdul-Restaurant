@@ -106,17 +106,17 @@ main {
 
 .product-image-placeholder {
     width: 100%;
-    height: 200px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #f3f0e8;
-    border-radius: 12px;
-    color: #777;
-    font-size: 0.9rem;
-    margin-bottom: 18px;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 10px;
 }
 
+.product-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
 .product-info-panel {
     max-width: 650px;
     margin: 35px auto 0;
@@ -229,12 +229,15 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
+
     padding: 5px;
-    margin: 50px;
-    margin-left: auto; 
+    margin-left: 25px;
+    margin-right: 40px;
+
     position: relative;
-    border: 30px black;
-    border-radius: 30px;
+    border: none;
+    border-radius: 50%;
+
     background-color: #103F30;
     font-size: 1.5rem;
     cursor: pointer;

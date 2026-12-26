@@ -25,23 +25,25 @@ function updateProductInfo() {
 function displayProducts() {
     if (!productContainer) return;
 
-productContainer.innerHTML = filteredProducts.map((product, index) => `
-    <div class="product-card" data-index="${index}">
-        <div class="product-image-placeholder">
-            Image Coming soon
+    productContainer.innerHTML = filteredProducts.map((product, index) => `
+        <div class="product-card" data-index="${index}">
+            <div class="product-image-placeholder">
+                <img
+                    src="${product.image || ''}"
+                    alt="${product.nameEn}"
+                    onerror="this.style.display='none'"
+                >
+            </div>
         </div>
-    </div>
-`).join("");
-    
-    productContainer.querySelectorAll(".product-card").forEach(card => {
-    card.addEventListener("click", () => {
-        const clickedIndex = Number(card.dataset.index);
+    `).join("");
 
-        currentIndex = clickedIndex;
-        updateCarousel();
+    productContainer.querySelectorAll(".product-card").forEach(card => {
+        card.addEventListener("click", () => {
+            currentIndex = Number(card.dataset.index);
+            updateCarousel();
+        });
     });
-});
-    
+
     updateCarousel();
 }
 
